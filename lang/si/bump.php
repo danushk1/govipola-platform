@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'free_button' => 'උඩට ගෙන එන්න (නොමිලේ)',
+    'cooldown_template' => 'ඊළඟ නොමිලේ bump එකට :time',
+    'paid_button' => 'Points :costකට දැන්ම bump කරන්න',
+    'success_toast' => 'ඔබේ දැන්වීම උඩටම ගෙනාවා',
+    'position_badge' => 'ඔබේ දැන්වීම දැන් :rank වැනි තැන',
+    'bumping' => 'යාවත්කාලීන වෙමින්...',
+    'confirm_title' => 'Points භාවිතයෙන් දැන්වීම උඩට ගෙන ඒම',
+    'confirm_desc' => 'නොමිලේ bump කාලසීමාව තවම අවසන් වී නොමැති බැවින්, Points භාවිතයෙන් ඔබේ දැන්වීම දැන්ම ඉහළට ගෙන ආ හැක.',
+    'cost_label' => 'වැයවන Points ගණන',
+    'balance_label' => 'ඔබේ වත්මන් Points ශේෂය',
+    'confirm_btn' => 'තහවුරු කර Bump කරන්න',
+    'cancel_btn' => 'අවලංගු කරන්න',
+    'insufficient_title' => 'මෙම bump එක සඳහා ඔබගේ Points ශේෂය ප්‍රමාණවත් නොවේ.',
+    'buy_points_link' => 'Points මිලදී ගන්න →',
+    'cap_reached_note' => 'මෙම දැන්වීම සඳහා ගෙවූ bump සීමාවට ළඟා වී ඇත.',
+    'errors' => [
+        'cooldown_active' => 'නොමිලේ bump කිරීමට පෙර රැඳී සිටිය යුතු කාලය (:time) තවම අවසන් නොමැත.',
+        'insufficient_points' => 'Points ප්‍රමාණවත් නොවේ (අවශ්‍ය Points :cost, ශේෂය :balance).',
+        'rate_limited' => 'පැයකට සිදුකළ හැකි bump වාර ගණන ඉක්මවා ඇත. කරුණාකර පසුව උත්සාහ කරන්න.',
+        'listing_not_open' => 'විවෘතව පවතින දැන්වීම් පමණක් bump කළ හැක.',
+        'listing_expired' => 'කල් ඉකුත් වූ දැන්වීම් bump කළ නොහැක.',
+        'banned_user' => 'ඔබේ ගිණුම අත්හිටුවා ඇති බැවින් bump කළ නොහැක.',
+        'hourly_cap_reached' => 'මෙම දැන්වීම සඳහා පැයකට ඉඩදෙන උපරිම ගෙවූ bump ගණන (:max) සම්පූර්ණයි.',
+        'daily_cap_reached' => 'මෙම දැන්වීම සඳහා දිනකට ඉඩදෙන උපරිම ගෙවූ bump ගණන (:max) සම්පූර්ණයි.',
+        'generic' => 'Bump කිරීමේදී දෝෂයක් ඇතිවිය. කරුණාකර නැවත උත්සාහ කරන්න.',
+    ],
+];

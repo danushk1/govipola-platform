@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#143d1a" />
+      <stop offset="50%" stop-color="#1e5426" />
+      <stop offset="100%" stop-color="#0d2811" />
+    </linearGradient>
+    <linearGradient id="carrotBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7a18" />
+      <stop offset="60%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#16a34a" />
+      <stop offset="100%" stop-color="#4ade80" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="4" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <circle cx="400" cy="300" r="240" fill="#22c55e" opacity="0.08" />
+  <g filter="url(#shadow)" transform="translate(400, 310)">
+    <!-- Leaves -->
+    <path d="M-20,-70 Q-50,-160 -80,-200 Q-30,-170 0,-90 Q30,-180 80,-210 Q50,-150 20,-70 Z" fill="url(#leaf)" />
+    <path d="M-5,-80 Q0,-210 10,-240 Q15,-190 5,-80 Z" fill="#22c55e" />
+    <!-- Carrot 1 (Main) -->
+    <path d="M-45,-70 C-55,-60 -60,-20 -50,50 C-40,110 -25,180 0,230 C25,180 40,110 50,50 C60,-20 55,-60 45,-70 Z" fill="url(#carrotBody)" transform="rotate(-12)" />
+    <!-- Ridges -->
+    <path d="M-25,-10 Q0,-5 25,-15 M-20,40 Q0,45 20,35 M-15,90 Q0,93 15,85 M-10,140 Q0,143 10,137" stroke="#9a3412" stroke-width="3" stroke-linecap="round" opacity="0.6" transform="rotate(-12)" />
+  </g>
+  <!-- Text Label Badge -->
+  <g transform="translate(40, 520)">
+    <rect width="220" height="44" rx="22" fill="#000000" fill-opacity="0.5" />
+    <text x="110" y="27" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">🥕 කැරට් (Carrot)</text>
+  </g>
+</svg>

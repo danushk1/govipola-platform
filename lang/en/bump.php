@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'free_button' => 'Bump to Top (Free)',
+    'cooldown_template' => 'Next free bump in :time',
+    'paid_button' => 'Bump now for :cost Points',
+    'success_toast' => 'Your listing was bumped to the top!',
+    'position_badge' => 'Your listing is now at #:rank',
+    'bumping' => 'Bumping...',
+    'confirm_title' => 'Confirm Paid Listing Bump',
+    'confirm_desc' => 'Your free bump is currently on cooldown. You can spend Points to move this harvest listing back to the top immediately.',
+    'cost_label' => 'Bump Cost',
+    'balance_label' => 'Your Current Points Balance',
+    'confirm_btn' => 'Confirm & Bump Now',
+    'cancel_btn' => 'Cancel',
+    'insufficient_title' => 'Your Points balance is too low for a paid bump.',
+    'buy_points_link' => 'Buy Points →',
+    'cap_reached_note' => 'Paid bump limit reached for this listing.',
+    'errors' => [
+        'cooldown_active' => 'Free bump cooldown has not elapsed yet (:time remaining).',
+        'insufficient_points' => 'Not enough Points (requires :cost, balance :balance).',
+        'rate_limited' => 'Hourly bump rate limit reached. Please try again later.',
+        'listing_not_open' => 'Only open listings can be bumped.',
+        'listing_expired' => 'Expired listings cannot be bumped.',
+        'banned_user' => 'Banned accounts cannot bump listings.',
+        'hourly_cap_reached' => 'Hourly paid bump limit (:max per hour) reached for this listing.',
+        'daily_cap_reached' => 'Daily paid bump limit (:max per day) reached for this listing.',
+        'generic' => 'Unable to bump listing. Please try again.',
+    ],
+];

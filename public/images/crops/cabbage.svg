@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#143d1a" />
+      <stop offset="50%" stop-color="#1b4d22" />
+      <stop offset="100%" stop-color="#0d2811" />
+    </linearGradient>
+    <linearGradient id="cabbageLeafOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+    <linearGradient id="cabbageLeafInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86efac" />
+      <stop offset="100%" stop-color="#22c55e" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="4" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <circle cx="400" cy="300" r="240" fill="#4ade80" opacity="0.08" />
+  <g filter="url(#shadow)" transform="translate(400, 300)">
+    <!-- Outer Leaves -->
+    <path d="M-140,50 C-180,-30 -130,-120 -50,-140 C-30,-80 -50,20 -140,50 Z" fill="url(#cabbageLeafOuter)" />
+    <path d="M140,50 C180,-30 130,-120 50,-140 C30,-80 50,20 140,50 Z" fill="url(#cabbageLeafOuter)" />
+    <path d="M-80,120 C-130,160 30,180 80,120 C50,90 -50,90 -80,120 Z" fill="#166534" />
+    <!-- Head Center Ball -->
+    <circle cx="0" cy="0" r="115" fill="url(#cabbageLeafInner)" />
+    <!-- Overlapping Inner Leaf Wrinkles -->
+    <path d="M-90,-20 C-70,-80 40,-90 90,-20 C60,40 -60,40 -90,-20 Z" fill="#4ade80" opacity="0.85" />
+    <path d="M-60,10 C-40,-50 30,-50 60,10 C40,50 -40,50 -60,10 Z" fill="#bbf7d0" opacity="0.9" />
+    <path d="M-30,0 C-10,-30 10,-30 30,0 C15,25 -15,25 -30,0 Z" fill="#dcfce7" />
+  </g>
+  <!-- Text Label Badge -->
+  <g transform="translate(40, 520)">
+    <rect width="220" height="44" rx="22" fill="#000000" fill-opacity="0.5" />
+    <text x="110" y="27" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">🥬 ගෝවා (Cabbage)</text>
+  </g>
+</svg>

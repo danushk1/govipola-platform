@@ -1,0 +1,16 @@
+{
+  "name": "govipola-wa-gateway",
+  "version": "2.0.0",
+  "description": "Govipola WhatsApp Web Transactional Gateway Service (Baileys Multi-Device)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.16",
+    "express": "^4.19.2",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
+  }
+}

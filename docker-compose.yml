@@ -1,0 +1,57 @@
+# ==============================================================================
+# Govipola Bidding Platform - Docker Compose Configuration
+# Production-parity MySQL 8.0 and Redis Services
+# ==============================================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: govipola_mysql
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:-secret}"
+      MYSQL_DATABASE: "${DB_DATABASE:-govipola}"
+      MYSQL_USER: "${DB_USERNAME:-govipola_user}"
+      MYSQL_PASSWORD: "${DB_PASSWORD:-secret}"
+    volumes:
+      - govipola_mysql_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf:ro
+    command: >
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-storage-engine=InnoDB
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-p${DB_PASSWORD:-secret}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - govipola-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: govipola_redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - govipola_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - govipola-network
+
+volumes:
+  govipola_mysql_data:
+    driver: local
+  govipola_redis_data:
+    driver: local
+
+networks:
+  govipola-network:
+    driver: bridge

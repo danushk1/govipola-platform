@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'failed' => 'These credentials do not match our records.',
+    'password_required' => 'Password is required.',
+    'invalid_phone' => 'Please enter a valid Sri Lankan mobile number (e.g. 0771234567).',
+    'invalid_nic' => 'Please enter a valid Sri Lankan National Identity Card (NIC) number.',
+    'phone_taken' => 'This phone number is already registered.',
+    'nic_taken' => 'This National Identity Card number is already registered.',
+    'shop_slug_reserved' => 'This shop name is reserved. Please pick another name.',
+    'shop_slug_taken' => 'This shop name is already taken by another farmer.',
+    'shop_name_required' => 'Shop name is required for farmers.',
+    'consent_required' => 'You must agree to the Terms of Service and Privacy Policy.',
+    'account_banned' => 'Your account has been banned due to policy violations.',
+    'identifier_banned' => 'This phone, device, or network has been banned from Govipola.',
+    'otp_sent_success' => 'Verification code (OTP) sent to your mobile phone via WhatsApp / SMS.',
+    'invalid_otp' => 'The entered OTP code is incorrect or expired.',
+    'invalid_otp_format' => 'OTP must be exactly 6 digits.',
+    'welcome_farmer' => 'Welcome to Govipola! You can now list your harvest for bidding.',
+    'welcome_buyer' => 'Welcome to Govipola! Find fresh harvests and place your bids.',
+    'login_title' => 'Sign In',
+    'register_title' => 'Create an Account',
+    'farmer_role' => 'Farmer (Harvest Seller)',
+    'buyer_role' => 'Buyer (Wholesale / Retail)',
+    'send_otp' => 'Send Verification Code (OTP)',
+    'verify_and_register' => 'Verify OTP & Complete Registration',
+];

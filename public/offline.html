@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සම්බන්ධතාවය බිඳවැටී ඇත - Govipola</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #F9FAFB;
+            color: #1F2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 2.5rem 2rem;
+            max-width: 440px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E5E7EB;
+        }
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.75rem;
+        }
+        p {
+            font-size: 0.95rem;
+            color: #4B5563;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #2E7D32;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #1B5E20;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">🌾📡</div>
+        <h1>ඔබ දැනට අන්තර්ජාලයට සම්බන්ධ වී නොමැත</h1>
+        <p>You are currently offline. කරුණාකර ඔබගේ දත්ත (Mobile Data / Wi-Fi) සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</p>
+        <a href="/" class="btn" onclick="window.location.reload(); return false;">නැවත සම්බන්ධ වන්න (Retry)</a>
+    </div>
+</body>
+</html>

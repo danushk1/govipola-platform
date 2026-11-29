@@ -1,0 +1,165 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/noto-sans-sinhala/400.css';
+@import '@fontsource/noto-sans-sinhala/500.css';
+@import '@fontsource/noto-sans-sinhala/600.css';
+@import '@fontsource/noto-sans-sinhala/700.css';
+@import '@fontsource/noto-sans-sinhala/800.css';
+@import '@fontsource/noto-sans-tamil/400.css';
+@import '@fontsource/noto-sans-tamil/600.css';
+@import '@fontsource/noto-sans-tamil/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+    }
+
+    body {
+        @apply font-sans antialiased bg-cream-100 text-[#1F2937] dark:bg-darkbg-900 dark:text-gray-100 min-h-screen w-full transition-colors duration-200;
+        overflow-x: clip;
+    }
+
+    /* 44px minimum touch targets for mobile accessibility */
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        @apply touch-manipulation;
+    }
+}
+
+@layer components {
+
+    /* Buttons with 44px tap targets */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary-700 px-5 py-2.5 min-h-[44px] font-semibold text-white shadow-sm hover:bg-primary-800 active:bg-primary-900 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2 transition-all duration-150;
+    }
+
+    .btn-action {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 min-h-[44px] font-semibold text-white shadow-sm hover:bg-blue-800 active:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 transition-all duration-150;
+    }
+
+    .btn-gold {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 py-2.5 min-h-[44px] font-semibold text-white shadow-sm hover:bg-gold-600 active:bg-gold-700 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2 transition-all duration-150;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-2.5 min-h-[44px] font-semibold text-[#1F2937] hover:bg-gray-50 dark:border-gray-700 dark:bg-darkbg-800 dark:text-gray-200 dark:hover:bg-darkbg-800/80 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2 transition-all duration-150;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2 min-h-[44px] text-sm font-semibold text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition;
+    }
+
+    /* Clean Light Glass Navbar (Dark mode ready) */
+    .glass-nav {
+        @apply sticky top-0 z-40 border-b border-gray-200/80 bg-white/95 backdrop-blur-md text-[#1F2937] shadow-sm dark:border-gray-800 dark:bg-darkbg-950/95 dark:text-white;
+    }
+
+    .glass-card,
+    .govi-card {
+        @apply rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-darkbg-800;
+    }
+
+    .sidebar-link {
+        @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 min-h-[44px] text-sm font-semibold transition-all duration-150;
+    }
+
+    .sidebar-link-active {
+        @apply bg-primary-700 text-white shadow-sm;
+    }
+
+    .sidebar-link-idle {
+        @apply text-gray-700 hover:bg-primary-50 hover:text-primary-800 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-white;
+    }
+
+    /* Forms */
+    .input-field,
+    .input-text {
+        @apply w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 min-h-[44px] shadow-sm text-[#1F2937] placeholder:text-[#6B7280] focus:border-primary-700 focus:ring-2 focus:ring-primary-700/20 dark:border-gray-700 dark:bg-darkbg-800 dark:text-gray-100 dark:placeholder:text-gray-400 transition;
+    }
+
+    /* Bot Honeypot */
+    .honeypot-field {
+        @apply absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden opacity-0 pointer-events-none;
+    }
+
+    /* Badges */
+    .badge-new {
+        @apply inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300;
+    }
+
+    .badge-boosted {
+        @apply inline-flex items-center gap-1 rounded-full bg-primary-700 px-2.5 py-0.5 text-xs font-bold text-white shadow-sm;
+    }
+
+    .badge-featured {
+        @apply inline-flex items-center gap-1 rounded-full bg-gold-500/15 px-2.5 py-0.5 text-xs font-bold text-gold-700 dark:text-gold-300 border border-gold-500/40;
+    }
+
+    .badge-urgent {
+        @apply inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-bold text-red-800 dark:bg-red-900/40 dark:text-red-300 animate-pulse;
+    }
+
+    .badge-verified {
+        @apply inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-800 dark:bg-blue-900/40 dark:text-blue-300;
+    }
+
+    /* Leaderboard */
+    .rank-row-self {
+        @apply ring-2 ring-gold-500 bg-gold-50/70 dark:bg-gold-900/20 font-semibold;
+    }
+
+    /* Hide scrollbar helper for horizontal strips */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    /* Smooth seamless marquee animation for Daily Market Prices bar */
+    @keyframes govipola-price-marquee {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+
+        100% {
+            transform: translate3d(-50%, 0, 0);
+        }
+    }
+
+    .price-ticker-track {
+        display: flex;
+        align-items: center;
+        width: max-content;
+        animation: govipola-price-marquee 40s linear infinite;
+        will-change: transform;
+    }
+
+    .price-ticker-wrap:hover .price-ticker-track,
+    .price-ticker-wrap:focus-within .price-ticker-track {
+        animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .price-ticker-wrap {
+            overflow-x: auto;
+        }
+
+        .price-ticker-track {
+            animation: none;
+        }
+    }
+}

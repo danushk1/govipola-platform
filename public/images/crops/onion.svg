@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3d1425" />
+      <stop offset="50%" stop-color="#4d1b30" />
+      <stop offset="100%" stop-color="#210813" />
+    </linearGradient>
+    <linearGradient id="onionSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="50%" stop-color="#be123c" />
+      <stop offset="100%" stop-color="#881337" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="4" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <circle cx="400" cy="300" r="240" fill="#f43f5e" opacity="0.08" />
+  <g filter="url(#shadow)" transform="translate(400, 310)">
+    <!-- Onion Body -->
+    <path d="M0,-120 C-60,-80 -120,-10 -110,60 C-100,120 -30,150 0,150 C30,150 100,120 110,60 C120,-10 60,-80 0,-120 Z" fill="url(#onionSkin)" />
+    <!-- Vertical Skin Veins -->
+    <path d="M0,-115 Q-40,10 0,145 M0,-115 Q40,10 0,145 M0,-115 Q-80,20 -10,140 M0,-115 Q80,20 10,140" stroke="#4c0519" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5" />
+    <!-- Sprout at Top -->
+    <path d="M-5,-115 L0,-145 L5,-115 Z" fill="#84cc16" />
+    <!-- Roots at Bottom -->
+    <path d="M-10,148 L-15,168 M0,149 L0,172 M10,148 L15,168" stroke="#d4d4d8" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <!-- Text Label Badge -->
+  <g transform="translate(40, 520)">
+    <rect width="220" height="44" rx="22" fill="#000000" fill-opacity="0.5" />
+    <text x="110" y="27" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">🧅 ලොකු ළූණු (Big Onion)</text>
+  </g>
+</svg>

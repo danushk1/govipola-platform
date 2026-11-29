@@ -1,0 +1,12 @@
+# ==============================================================================
+# Govipola Bidding Platform - Production Crontab Configuration
+# Install with: crontab -u www-data /var/www/govipola/deploy/crontab
+# Or add this line to www-data crontab: crontab -e -u www-data
+# ==============================================================================
+
+# Laravel Scheduler (Every Minute)
+# Executes:
+#  - bidding:expire-deadlines (every minute - auto closes expired lots)
+#  - promotions:cleanup (every 10 minutes - demotes expired boosts & badges)
+#  - points:reconcile (daily at midnight 00:00 - verifies 0 drift on ledger)
+* * * * * cd /var/www/govipola && php artisan schedule:run >> /dev/null 2>&1

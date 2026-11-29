@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'free_button' => 'மேலே கொண்டு வா (இலவசம்)',
+    'cooldown_template' => 'அடுத்த இலவச bump :time இல்',
+    'paid_button' => ':cost Points இல் இப்போது bump செய்',
+    'success_toast' => 'உங்கள் விளம்பரம் மேலே கொண்டு வரப்பட்டது!',
+    'position_badge' => 'உங்கள் விளம்பரம் இப்போது #:rank இடத்தில் உள்ளது',
+    'bumping' => 'புதுப்பிக்கப்படுகிறது...',
+    'confirm_title' => 'Points மூலம் விளம்பரத்தை மேலே கொண்டு வரவும்',
+    'confirm_desc' => 'இலவச bump காலம் இன்னும் முடிவடையவில்லை. Points பயன்படுத்தி இப்போதே விளம்பரத்தை மேலே கொண்டு வரலாம்.',
+    'cost_label' => 'செலவாகும் Points',
+    'balance_label' => 'உங்கள் தற்போதைய Points இருப்பு',
+    'confirm_btn' => 'உறுதிசெய்து Bump செய்',
+    'cancel_btn' => 'ரத்து செய்',
+    'insufficient_title' => 'கட்டண bump செய்ய உங்கள் Points இருப்பு போதாது.',
+    'buy_points_link' => 'Points வாங்கவும் →',
+    'cap_reached_note' => 'இந்த விளம்பரத்திற்கான கட்டண bump வரம்பு முடிந்துள்ளது.',
+    'errors' => [
+        'cooldown_active' => 'இலவச bump கால அவகாசம் இன்னும் முடிவடையவில்லை (:time).',
+        'insufficient_points' => 'Points போதுமானதாக இல்லை (தேவை :cost, இருப்பு :balance).',
+        'rate_limited' => 'மணி நேர bump வரம்பை மீறிவிட்டீர்கள். பின்னர் முயற்சிக்கவும்.',
+        'listing_not_open' => 'திறந்த விளம்பரங்களை மட்டுமே bump செய்ய முடியும்.',
+        'listing_expired' => 'காலாவதியான விளம்பரங்களை bump செய்ய முடியாது.',
+        'banned_user' => 'தடைசெய்யப்பட்ட கணக்குகள் bump செய்ய முடியாது.',
+        'hourly_cap_reached' => 'இந்த விளம்பரத்திற்கான மணி நேர வரம்பு (:max) முடிந்துள்ளது.',
+        'daily_cap_reached' => 'இந்த விளம்பரத்திற்கான தினசரி வரம்பு (:max) முடிந்துள்ளது.',
+        'generic' => 'Bump செய்ய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',
+    ],
+];

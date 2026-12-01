@@ -203,7 +203,9 @@ class BidController extends Controller
 
         return redirect()
             ->route('listings.show', $listing)
-            ->with('success', 'Your bid is live on the semi-blind leaderboard. 1 Bid Point deducted.');
+            ->with('success', app()->getLocale() === 'si'
+                ? 'ඔබේ මිල යෝජනාව සාර්ථකව යොමු කරන ලදී! ලකුණු 1ක් අඩු විය.'
+                : 'Your price offer is live on the semi-blind leaderboard. 1 Point deducted.');
     }
 
     public function accept(Request $request, Listing $listing, Bid $bid): RedirectResponse

@@ -245,7 +245,8 @@ class BiddingLifecycleTest extends TestCase
             'requested_quantity_kg' => 200,
         ], '127.0.0.1', 'TestAgent');
 
-        Notification::assertNothingSent();
+        Notification::assertNotSentTo($this->buyer1, OutbidNotification::class);
+        Notification::assertSentTo($this->farmer, \App\Notifications\NewOfferReceivedNotification::class);
 
         // Buyer 2 bids Rs. 250 (outbids Buyer 1 and takes #1)
         $biddingService->placeOrUpdateBid($this->listing, $this->buyer2, [

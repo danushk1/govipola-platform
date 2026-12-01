@@ -9,6 +9,7 @@ use App\Models\Report;
 use App\Models\User;
 use App\Notifications\BidAcceptedWinnerNotification;
 use App\Notifications\ListingSoldToHigherBidNotification;
+use App\Notifications\NewOfferReceivedNotification;
 use App\Notifications\OutbidNotification;
 use App\Services\Notify\NotificationGatewayManager;
 use Illuminate\Support\Facades\DB;
@@ -174,10 +175,16 @@ class BiddingService
             return $bid->fresh(['buyer', 'listing.farmer']);
         }, 3);
 
-        // Notify Farmer via WhatsApp when a new/updated bid is placed
+        // Notify Farmer (in-app notification bell + WhatsApp) when a new/updated offer is placed
         $farmer = $bid->listing?->farmer;
         $buyer = $bid->buyer;
         if ($farmer && $buyer && $bid->listing) {
+            try {
+                $farmer->notify(new NewOfferReceivedNotification($bid->listing, $buyer, $bid, $wasUpdated));
+            } catch (\Throwable $e) {
+                Log::warning('Farmer in-app offer notification failed: ' . $e->getMessage());
+            }
+
             if (! empty($farmer->phone)) {
                 $totalRs = number_format($bid->totalValue(), 2);
                 $priceRs = number_format((float) $bid->bid_amount_per_kg, $bid->listing->isVehicle() ? 0 : 2);
@@ -606,36 +613,42 @@ class BiddingService
             throw new RuntimeException(__('auth.identifier_banned'));
         }
 
-        $buyer = User::where('phone', $phone)->first();
+        $existingBuyer = User::where('phone', $phone)->first();
 
-        if (! $buyer) {
-            $normalizedNic = $nic ? User::normalizeNic($nic) : '';
-            $nicHash = $normalizedNic !== '' ? User::generateNicHash($normalizedNic) : null;
-
-            if ($nicHash && User::where('nic_hash', $nicHash)->exists()) {
-                throw new RuntimeException(__('auth.nic_taken'));
-            }
-
-            $buyer = new User([
-                'name' => $data['name'] ?? 'Buyer',
-                'phone' => $phone,
-                'nic_encrypted' => $normalizedNic,
-                'nic_hash' => $nicHash,
-                'city' => $data['city'] ?? 'Unknown',
-                'district' => $data['district'] ?? ($data['city'] ?? 'Colombo'),
-                'consent_version' => 'v1.0',
-                'consent_at' => now(),
-                'consent_ip' => $ip,
-                'last_login_ip' => $ip,
-                'password' => Str::random(32),
-            ]);
-            $buyer->role = User::ROLE_BUYER;
-            $buyer->phone_verified_at = now();
-            $buyer->save();
-            $isNew = true;
-        } else {
-            $isNew = false;
+        if ($existingBuyer) {
+            throw new RuntimeException(
+                app()->getLocale() === 'si'
+                    ? 'මෙම දුරකථන අංකය දැනටමත් ලියාපදිංචි කර ඇත. කරුණාකර ඔබගේ ගිණුමට ඇතුල්වන්න (Sign In).'
+                    : 'This mobile number is already registered. Please sign in to submit your offer.'
+            );
         }
+
+        $normalizedNic = $nic ? User::normalizeNic($nic) : '';
+        $nicHash = $normalizedNic !== '' ? User::generateNicHash($normalizedNic) : null;
+
+        if ($nicHash && User::where('nic_hash', $nicHash)->exists()) {
+            throw new RuntimeException(__('auth.nic_taken'));
+        }
+
+        $plainPassword = ! empty($data['password']) ? (string) $data['password'] : Str::random(32);
+
+        $buyer = new User([
+            'name' => $data['name'] ?? 'Buyer',
+            'phone' => $phone,
+            'nic_encrypted' => $normalizedNic,
+            'nic_hash' => $nicHash,
+            'city' => $data['city'] ?? 'Unknown',
+            'district' => $data['district'] ?? ($data['city'] ?? 'Colombo'),
+            'consent_version' => 'v1.0',
+            'consent_at' => now(),
+            'consent_ip' => $ip,
+            'last_login_ip' => $ip,
+            'password' => \Illuminate\Support\Facades\Hash::make($plainPassword),
+        ]);
+        $buyer->role = User::ROLE_BUYER;
+        $buyer->phone_verified_at = now();
+        $buyer->save();
+        $isNew = true;
 
         $locked = User::where('id', $buyer->id)->lockForUpdate()->firstOrFail();
 

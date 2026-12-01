@@ -32,8 +32,8 @@
             <div class="text-xs text-white/70 bg-white/10 rounded-xl p-3 border border-white/15 max-w-xs">
                 💡 <strong>{{ $isEn ? 'Tip for Farmers:' : ($isTa ? 'விவசாயிகளுக்கான குறிப்பு:' : 'ගොවි මහතුන් සඳහා උපදෙසක්:') }}</strong>
                 {{ $isEn
-                    ? 'Use these live wholesale price benchmarks as guidance before accepting or comparing bids.'
-                    : 'ඔබේ අස්වැන්න සඳහා අවම ලංසු මිල නියම කිරීමට පෙර මෙම තොග මිල ගණන් පදනම් කරගන්න.' }}
+                    ? 'Use these live wholesale price benchmarks as guidance before accepting or comparing offers.'
+                    : 'ඔබේ අස්වැන්න සඳහා අවම මිල නියම කිරීමට පෙර මෙම තොග මිල ගණන් පදනම් කරගන්න.' }}
             </div>
         </div>
     </div>
@@ -115,7 +115,7 @@
                     <div class="mt-3 text-right">
                         <a href="{{ route('marketplace.index', ['crop' => $price->localizedCropName('en')]) }}" 
                            class="text-xs font-semibold text-primary-700 hover:text-primary-800 dark:text-gold-400 dark:hover:underline">
-                            {{ $isEn ? 'View Open Harvests' : 'ලංසු තැබූ අස්වනු බලන්න' }} &rarr;
+                            {{ $isEn ? 'View Open Harvests' : 'විවෘත අස්වනු බලන්න' }} &rarr;
                         </a>
                     </div>
                 </div>

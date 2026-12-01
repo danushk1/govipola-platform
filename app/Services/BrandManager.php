@@ -23,9 +23,9 @@ class BrandManager
             'ta' => 'Govipola',
         ],
         'badge' => [
-            'en' => 'Semi-blind bidding · Sri Lanka',
-            'si' => 'අර්ධ-රහස්‍ය ලංසු ක්‍රමය · ශ්‍රී ලංකාව',
-            'ta' => 'அரை-மறைமுக ஏலம் · இலங்கை',
+            'en' => 'Semi-blind price offers · Sri Lanka',
+            'si' => 'අර්ධ-රහස්‍ය මිල යෝජනා · ශ්‍රී ලංකාව',
+            'ta' => 'அரை-மறைமுக விலை முன்மொழிவு · இலங்கை',
         ],
         'slogan' => [
             'en' => 'Your Market. Your Move.',
@@ -33,9 +33,9 @@ class BrandManager
             'ta' => 'உங்கள் சந்தை. உங்கள் முடிவு.',
         ],
         'subline' => [
-            'en' => 'Discover opportunities. Bid with confidence. Trade on your terms.',
-            'si' => 'නව අවස්ථා සොයාගන්න. විශ්වාසයෙන් ලංසු තබන්න. ඔබේ කොන්දේසි මත ගනුදෙනු කරන්න.',
-            'ta' => 'புதிய வாய்ப்புகளைக் கண்டறியுங்கள். நம்பிக்கையுடன் ஏலம் இடுங்கள். உங்கள் நிபந்தனைகளில் வர்த்தகம் செய்யுங்கள்.',
+            'en' => 'Discover opportunities. Make offers with confidence. Trade on your terms.',
+            'si' => 'නව අවස්ථා සොයාගන්න. විශ්වාසයෙන් ඔබේ මිල යොමු කරන්න. ඔබේ කොන්දේසි මත ගනුදෙනු කරන්න.',
+            'ta' => 'புதிய வாய்ப்புகளைக் கண்டறியுங்கள். நம்பிக்கையுடன் உங்கள் விலையை முன்மொழியுங்கள். உங்கள் நிபந்தனைகளில் வர்த்தகம் செய்யுங்கள்.',
         ],
         'cta_sell' => [
             'en' => 'Start selling',
@@ -48,14 +48,14 @@ class BrandManager
             'ta' => 'வாங்குவதைத் தொடங்குக',
         ],
         'seo_title' => [
-            'en' => 'Govipola | Your Market. Your Move. — Semi-Blind Bidding Marketplace',
-            'si' => 'Govipola | ඔබේ වෙළඳපොළ. ඔබේ තීරණය. — ශ්‍රී ලංකාවේ අර්ධ-රහස්‍ය ලංසු වේදිකාව',
-            'ta' => 'Govipola | உங்கள் சந்தை. உங்கள் முடிவு. — இலங்கை ஏலச் சந்தை',
+            'en' => 'Govipola | Your Market. Your Move. — Direct Price Offer Marketplace',
+            'si' => 'Govipola | ඔබේ වෙළඳපොළ. ඔබේ තීරණය. — ශ්‍රී ලංකාවේ අර්ධ-රහස්‍ය මිල යෝජනා වේදිකාව',
+            'ta' => 'Govipola | உங்கள் சந்தை. உங்கள் முடிவு. — இலங்கை நேரடி விலைச் சந்தை',
         ],
         'seo_description' => [
-            'en' => 'Discover opportunities across produce, farm vehicles and more in Sri Lanka. Bid with confidence and trade on your terms.',
-            'si' => 'ශ්‍රී ලංකාවේ අස්වනු, ගොවි වාහන සහ තවත් බොහෝ දේ සඳහා විශ්වාසයෙන් ලංසු තබන්න.',
-            'ta' => 'இலங்கையில் விளைபொருட்கள், வாகனங்கள் மற்றும் பலவற்றிற்கு நம்பிக்கையுடன் ஏலம் இடுங்கள்.',
+            'en' => 'Discover opportunities across produce, farm vehicles and more in Sri Lanka. Submit price offers with confidence and trade on your terms.',
+            'si' => 'ශ්‍රී ලංකාවේ අස්වනු, ගොවි වාහන සහ තවත් බොහෝ දේ සඳහා විශ්වාසයෙන් ඔබේ මිල යොමු කරන්න.',
+            'ta' => 'இலங்கையில் விளைபொருட்கள், வாகனங்கள் மற்றும் பலவற்றிற்கு நம்பிக்கையுடன் உங்கள் விலையை முன்மொழியுங்கள்.',
         ],
         'tile_produce_label' => [
             'en' => 'Vegetables & Fruits',
@@ -73,14 +73,14 @@ class BrandManager
             'ta' => 'இலங்கை விவசாயிகளிடமிருந்து நேரடியாக வரும் புதிய காய்கறிகள், பழங்கள் மற்றும் தானியங்கள்.',
         ],
         'category_vehicles_desc' => [
-            'en' => 'Inspected tractors, lorries, pickups and three-wheelers with transparent bidding and direct deals.',
-            'si' => 'පරීක්ෂා කළ ට්‍රැක්ටර්, ලොරි, පිකප් රථ සහ ත්‍රීවීලර් සඳහා විශ්වාසනීය ලංසු ක්‍රමය.',
+            'en' => 'Inspected tractors, lorries, pickups and three-wheelers with transparent price offers and direct deals.',
+            'si' => 'පරීක්ෂා කළ ට්‍රැක්ටර්, ලොරි, පිකප් රථ සහ ත්‍රීවීලර් සඳහා විශ්වාසනීය මිල යෝජනා ක්‍රමය.',
             'ta' => 'சரிபார்க்கப்பட்ட டிராக்டர்கள், லாரிகள், பிக்கப் மற்றும் முச்சக்கர வண்டிகள்.',
         ],
         'tile_produce_alt' => [
-            'en' => 'Fresh vegetables and fruits ready for wholesale bidding',
-            'si' => 'තොග ලංසු සඳහා සූදානම් නැවුම් එළවළු සහ පළතුරු',
-            'ta' => 'மொத்த ஏலத்திற்கு தயாரான புதிய காய்கறிகள் மற்றும் பழங்கள்',
+            'en' => 'Fresh vegetables and fruits ready for wholesale price offers',
+            'si' => 'තොග මිල යෝජනා සඳහා සූදානම් නැවුම් එළවළු සහ පළතුරු',
+            'ta' => 'மொத்த விலை முன்மொழிவுகளுக்கு தயாரான புதிய காய்கறிகள் மற்றும் பழங்கள்',
         ],
         'tile_vehicles_alt' => [
             'en' => 'Commercial farm tractors and transport vehicles',

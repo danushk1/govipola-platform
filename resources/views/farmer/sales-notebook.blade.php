@@ -21,7 +21,7 @@
                         {{ $isEn ? 'Farm Sales Notebook' : 'ගොවිපොළ විකුණුම් සටහන් පොත (Sales Notebook)' }}
                     </h1>
                     <p class="text-xs text-gray-500 mt-1">
-                        {{ $isEn ? 'Summary of total agreed quantities and deal values from accepted (Won) bids.' : 'ලංසු වේදිකාව හරහා පිළිගත් (Won) ගනුදෙනු වල එකඟ වූ සම්පූර්ණ අස්වැන්න සහ වටිනාකම් සාරාංශය.' }}
+                        {{ $isEn ? 'Summary of total agreed quantities and deal values from accepted (Won) offers.' : 'මිල යෝජනා වේදිකාව හරහා පිළිගත් (Won) ගනුදෙනු වල එකඟ වූ සම්පූර්ණ අස්වැන්න සහ වටිනාකම් සාරාංශය.' }}
                     </p>
                 </div>
 
@@ -41,7 +41,7 @@
                     <div class="text-2xl sm:text-3xl font-extrabold font-display text-primary-700 dark:text-gold-400">
                         {{ number_format((float) $totalKgSold, 0) }} kg
                     </div>
-                    <span class="text-[11px] text-gray-500 mt-1 block">{{ $isEn ? 'Across accepted bid deals' : 'පිළිගත් ලංසු ගනුදෙනු හරහා' }}</span>
+                    <span class="text-[11px] text-gray-500 mt-1 block">{{ $isEn ? 'Across accepted offer deals' : 'පිළිගත් මිල යෝජනා ගනුදෙනු හරහා' }}</span>
                 </div>
 
                 <div
@@ -104,7 +104,7 @@
             <div
                 class="rounded-3xl bg-white dark:bg-darkbg-900 border border-gray-100 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
                 <h3 class="text-lg font-bold font-display text-gray-900 dark:text-white mb-4">
-                    {{ $isEn ? 'Recent Won Bids' : 'පිළිගත් ලංසු ඉතිහාසය (Recent Won Bids)' }}
+                    {{ $isEn ? 'Recent Accepted Offers' : 'පිළිගත් මිල යෝජනා ඉතිහාසය (Recent Accepted Offers)' }}
                 </h3>
 
                 <div class="overflow-x-auto">

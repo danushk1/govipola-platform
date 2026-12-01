@@ -105,7 +105,7 @@ class WhatsAppTransactionalNotificationsTest extends TestCase
             $data = json_decode($request->body(), true);
             return $request->url() === 'http://127.0.0.1:3000/send'
                 && ($data['phone'] ?? '') === '+94771001001'
-                && str_contains($data['message'] ?? '', 'නව ලංසුවක්')
+                && str_contains($data['message'] ?? '', 'නව මිල යෝජනාවක්')
                 && str_contains($data['message'] ?? '', '240.00');
         });
 

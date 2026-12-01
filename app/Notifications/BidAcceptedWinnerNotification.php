@@ -33,8 +33,8 @@ class BidAcceptedWinnerNotification extends Notification
     {
         return [
             'type' => 'bid_accepted',
-            'title' => 'ඔබේ ලංසුව පිළිගන්නා ලදී!',
-            'message' => "ගොවියා {$this->farmer->name} ඔබේ ලංසුව පිළිගත්තේය. සම්බන්ධ වන්න: {$this->farmer->phone}",
+            'title' => 'ඔබේ මිල යෝජනාව පිළිගන්නා ලදී!',
+            'message' => "ගොවියා {$this->farmer->name} ඔබේ මිල යෝජනාව පිළිගත්තේය. සම්බන්ධ වන්න: {$this->farmer->phone}",
             'listing_id' => $this->listing->id,
             'listing_title' => $this->listing->crop_name,
             'farmer_phone' => $this->farmer->phone,

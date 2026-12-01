@@ -130,12 +130,15 @@
                 <div class="flex items-center shrink-0">
                     <a href="{{ route('marketplace.index') }}" class="flex items-center gap-2.5 min-h-[44px] group">
                         @if ($brandManager->logoUrl())
-                            <img src="{{ $brandManager->logoUrl() }}" alt="{{ $brandWordmark }}" class="h-9 w-auto max-w-[120px] rounded-xl object-contain">
+                            <img src="{{ $brandManager->logoUrl() }}" alt="{{ $brandWordmark }}"
+                                class="h-9 w-auto max-w-[120px] rounded-xl object-contain">
                         @else
                             <span
                                 class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-primary-700 text-white font-extrabold text-sm shadow-sm group-hover:scale-105 transition-transform duration-200">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3.5 0-6 2.5-6 6 0 2.5 1.8 4.6 6 5m0-11c3.5 0 6 2.5 6 6 0 2.5-1.8 4.6-6 5" />
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 3v18m0-18c-3.5 0-6 2.5-6 6 0 2.5 1.8 4.6 6 5m0-11c3.5 0 6 2.5 6 6 0 2.5-1.8 4.6-6 5" />
                                 </svg>
                             </span>
                         @endif
@@ -172,39 +175,48 @@
                             class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
                             :aria-expanded="catMenuOpen.toString()" aria-haspopup="true">
                             <span>{{ __('home.categories') }}</span>
-                            <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="catMenuOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="w-3.5 h-3.5 transition-transform duration-200"
+                                :class="catMenuOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                             </svg>
                         </button>
-                        <div x-show="catMenuOpen" @click.outside="catMenuOpen = false" @keydown.escape.window="catMenuOpen = false" x-cloak
+                        <div x-show="catMenuOpen" @click.outside="catMenuOpen = false"
+                            @keydown.escape.window="catMenuOpen = false" x-cloak
                             class="absolute left-0 mt-2 w-64 rounded-2xl bg-white dark:bg-darkbg-800 shadow-2xl border border-gray-200/80 dark:border-gray-700 p-2 z-50 text-xs">
-                            <a href="{{ route('marketplace.index', ['vertical' => 'produce']) }}#harvests" @click="catMenuOpen = false"
+                            <a href="{{ route('marketplace.index', ['vertical' => 'produce']) }}#harvests"
+                                @click="catMenuOpen = false"
                                 class="flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-xl font-bold text-primary-800 dark:text-emerald-300 hover:bg-primary-50 dark:hover:bg-darkbg-900">
                                 <span>{{ $brandManager->get('tile_produce_label', $brandLocale) }}</span>
                                 <span aria-hidden="true">→</span>
                             </a>
-                            <a href="{{ route('marketplace.index', ['vertical' => 'produce', 'category_slug' => 'paddy']) }}#harvests" @click="catMenuOpen = false"
+                            <a href="{{ route('marketplace.index', ['vertical' => 'produce', 'category_slug' => 'paddy']) }}#harvests"
+                                @click="catMenuOpen = false"
                                 class="flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-xl font-semibold text-gray-700 dark:text-gray-200 hover:bg-primary-50 dark:hover:bg-darkbg-900">
                                 <span>{{ __('home.paddy_other_crops') }}</span>
                                 <span aria-hidden="true">→</span>
                             </a>
                             <div class="my-1 border-t border-gray-100 dark:border-gray-700"></div>
-                            <a href="{{ route('marketplace.index', ['vertical' => 'vehicles', 'category_slug' => 'tractors']) }}#vehicles" @click="catMenuOpen = false"
+                            <a href="{{ route('marketplace.index', ['vertical' => 'vehicles', 'category_slug' => 'tractors']) }}#vehicles"
+                                @click="catMenuOpen = false"
                                 class="flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-xl font-semibold text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-darkbg-900">
                                 <span>{{ __('home.cat_tractors') }}</span>
                                 <span aria-hidden="true">→</span>
                             </a>
-                            <a href="{{ route('marketplace.index', ['vertical' => 'vehicles', 'category_slug' => 'lorries']) }}#vehicles" @click="catMenuOpen = false"
+                            <a href="{{ route('marketplace.index', ['vertical' => 'vehicles', 'category_slug' => 'lorries']) }}#vehicles"
+                                @click="catMenuOpen = false"
                                 class="flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-xl font-semibold text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-darkbg-900">
                                 <span>{{ __('home.cat_lorries') }}</span>
                                 <span aria-hidden="true">→</span>
                             </a>
-                            <a href="{{ route('marketplace.index', ['vertical' => 'vehicles', 'category_slug' => 'pickups']) }}#vehicles" @click="catMenuOpen = false"
+                            <a href="{{ route('marketplace.index', ['vertical' => 'vehicles', 'category_slug' => 'pickups']) }}#vehicles"
+                                @click="catMenuOpen = false"
                                 class="flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-xl font-semibold text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-darkbg-900">
                                 <span>{{ __('home.cat_pickups') }}</span>
                                 <span aria-hidden="true">→</span>
                             </a>
-                            <a href="{{ route('marketplace.index', ['vertical' => 'vehicles', 'category_slug' => 'three-wheelers']) }}#vehicles" @click="catMenuOpen = false"
+                            <a href="{{ route('marketplace.index', ['vertical' => 'vehicles', 'category_slug' => 'three-wheelers']) }}#vehicles"
+                                @click="catMenuOpen = false"
                                 class="flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-xl font-semibold text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-darkbg-900">
                                 <span>{{ __('home.cat_three_wheelers') }}</span>
                                 <span aria-hidden="true">→</span>
@@ -217,6 +229,11 @@
                             </a>
                         </div>
                     </div>
+
+                    <a href="{{ route('legal.points-packages') }}"
+                        class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('legal.points-packages') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
+                        {{ app()->getLocale() === 'en' ? 'Points Packages' : 'ලකුණු පැකේජ' }}
+                    </a>
 
                     @if (\Illuminate\Support\Facades\Route::has('ads.auth'))
                         <a href="{{ route('ads.auth') }}"
@@ -306,7 +323,8 @@
                     <!-- Language Selector Dropdown (EN / සිං / தமிழ்) -->
                     <div class="relative" x-data="{ langOpen: false }">
                         @php
-                            $currentLocaleShort = app()->getLocale() === 'si' ? 'සිං' : (app()->getLocale() === 'ta' ? 'தமிழ்' : 'EN');
+                            $currentLocaleShort =
+                                app()->getLocale() === 'si' ? 'සිං' : (app()->getLocale() === 'ta' ? 'தமிழ்' : 'EN');
                         @endphp
                         <button type="button" @click.stop="langOpen = !langOpen"
                             class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold text-gray-700 dark:text-white/90 bg-gray-100 dark:bg-white/10 hover:bg-gray-200/80 dark:hover:bg-white/20 transition min-h-[44px] cursor-pointer"
@@ -501,6 +519,10 @@
                 class="block px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-[#1F2937] dark:text-white hover:bg-primary-50 dark:hover:bg-white/10">
                 {{ __('common.nav.wanted_board') }}
             </a>
+            <a href="{{ route('legal.points-packages') }}"
+                class="block px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-[#1F2937] dark:text-white hover:bg-primary-50 dark:hover:bg-white/10">
+                {{ app()->getLocale() === 'en' ? 'Points Packages' : 'ලකුණු පැකේජ' }}
+            </a>
             <button type="button" x-show="!isStandalone" @click="mobileMenu = false; triggerInstallApp()"
                 class="w-full text-left flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-bold text-primary-800 dark:text-gold-400 bg-primary-50 dark:bg-white/10 hover:bg-primary-100 dark:hover:bg-white/20">
                 <span>{{ __('common.nav.install_app') }}</span>
@@ -616,19 +638,24 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div class="flex items-start gap-3">
                     @if ($brandManager->logoUrl())
-                        <img src="{{ $brandManager->logoUrl() }}" alt="{{ $brandWordmark }}" class="h-9 w-auto max-w-[100px] rounded-xl object-contain shrink-0">
+                        <img src="{{ $brandManager->logoUrl() }}" alt="{{ $brandWordmark }}"
+                            class="h-9 w-auto max-w-[100px] rounded-xl object-contain shrink-0">
                     @else
                         <span
                             class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 border border-white/20 text-white font-extrabold text-base shadow-sm shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3.5 0-6 2.5-6 6 0 2.5 1.8 4.6 6 5m0-11c3.5 0 6 2.5 6 6 0 2.5-1.8 4.6-6 5" />
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 3v18m0-18c-3.5 0-6 2.5-6 6 0 2.5 1.8 4.6 6 5m0-11c3.5 0 6 2.5 6 6 0 2.5-1.8 4.6-6 5" />
                             </svg>
                         </span>
                     @endif
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-extrabold text-sm sm:text-base tracking-tight text-white uppercase">{{ $brandWordmark }}</span>
-                            <span class="text-xs font-semibold text-gold-300">{{ $brandManager->get('slogan', $brandLocale) }}</span>
+                            <span
+                                class="font-extrabold text-sm sm:text-base tracking-tight text-white uppercase">{{ $brandWordmark }}</span>
+                            <span
+                                class="text-xs font-semibold text-gold-300">{{ $brandManager->get('slogan', $brandLocale) }}</span>
                         </div>
                         <p class="text-[11px] text-emerald-200/90 mt-1 max-w-md">
                             {{ __('legal.settlement_notice') }}
@@ -636,7 +663,8 @@
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs font-medium text-emerald-100/95">
+                <div
+                    class="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs font-medium text-emerald-100/95">
                     <a href="{{ route('legal.about') }}"
                         class="inline-flex items-center min-h-[36px] hover:text-gold-400 transition">{{ __('home.about_us') }}</a>
                     <a href="{{ route('legal.contact') }}"
@@ -647,33 +675,44 @@
                         class="inline-flex items-center min-h-[36px] hover:text-gold-400 transition">{{ __('home.privacy_policy') }}</a>
                     <a href="{{ route('legal.help') }}"
                         class="inline-flex items-center min-h-[36px] hover:text-gold-400 transition">{{ __('home.help') }}</a>
+                    <a href="{{ route('legal.points-packages') }}"
+                        class="inline-flex items-center min-h-[36px] hover:text-gold-400 transition">{{ app()->getLocale() === 'en' ? 'Points Packages' : 'ලකුණු පැකේජ' }}</a>
                     <a href="{{ route('legal.points') }}"
-                        class="hidden sm:inline-flex items-center min-h-[36px] hover:text-gold-400 transition">{{ __('common.footer.points_policy') }}</a>
+                        class="inline-flex items-center min-h-[36px] hover:text-gold-400 transition">{{ __('common.footer.points_policy') }}</a>
+                    <a href="{{ route('legal.refund') }}"
+                        class="inline-flex items-center min-h-[36px] hover:text-gold-400 transition">{{ app()->getLocale() === 'en' ? 'Refund Policy' : 'මුදල් ආපසු ගෙවීමේ ප්‍රතිපත්තිය' }}</a>
                 </div>
 
                 @if ($fbUrl !== '' || $ytUrl !== '' || $waUrl !== '')
                     <div class="flex items-center gap-2.5 shrink-0">
                         @if ($fbUrl !== '')
-                            <a href="{{ $fbUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                            <a href="{{ $fbUrl }}" target="_blank" rel="noopener noreferrer"
+                                aria-label="Facebook"
                                 class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition">
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.28.22-.5.5-.5z"/>
+                                    <path
+                                        d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.28.22-.5.5-.5z" />
                                 </svg>
                             </a>
                         @endif
                         @if ($ytUrl !== '')
-                            <a href="{{ $ytUrl }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
+                            <a href="{{ $ytUrl }}" target="_blank" rel="noopener noreferrer"
+                                aria-label="YouTube"
                                 class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition">
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.44A2.75 2.75 0 002.42 7.2 28.6 28.6 0 002 12a28.6 28.6 0 00.42 4.81 2.75 2.75 0 001.94 1.95c1.71.44 7.64.44 7.64.44s5.93 0 7.64-.44a2.75 2.75 0 001.94-1.95A28.6 28.6 0 0022 12a28.6 28.6 0 00-.42-4.81zM10 15V9l5.2 3-5.2 3z"/>
+                                    <path
+                                        d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.44A2.75 2.75 0 002.42 7.2 28.6 28.6 0 002 12a28.6 28.6 0 00.42 4.81 2.75 2.75 0 001.94 1.95c1.71.44 7.64.44 7.64.44s5.93 0 7.64-.44a2.75 2.75 0 001.94-1.95A28.6 28.6 0 0022 12a28.6 28.6 0 00-.42-4.81zM10 15V9l5.2 3-5.2 3z" />
                                 </svg>
                             </a>
                         @endif
                         @if ($waUrl !== '')
-                            <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                            <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer"
+                                aria-label="WhatsApp"
                                 class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l1.3-3.9A8.5 8.5 0 1120.5 12a8.5 8.5 0 01-12.6 7.4L3 20z"/>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3 20l1.3-3.9A8.5 8.5 0 1120.5 12a8.5 8.5 0 01-12.6 7.4L3 20z" />
                                 </svg>
                             </a>
                         @endif
@@ -684,7 +723,8 @@
             <div
                 class="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[11px] text-emerald-200/80 gap-2">
                 <p>&copy; {{ date('Y') }} {{ $brandWordmark }}. {{ __('common.footer.copyright') }}</p>
-                <p class="hidden sm:block text-gold-300 font-medium">{{ $brandManager->get('badge', $brandLocale) }}</p>
+                <p class="hidden sm:block text-gold-300 font-medium">{{ $brandManager->get('badge', $brandLocale) }}
+                </p>
             </div>
         </div>
     </footer>
@@ -693,7 +733,11 @@
         class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-darkbg-950/95 backdrop-blur-lg px-1 py-1.5 ios-safe-bottom grid grid-cols-4 items-center text-[10px] font-semibold shadow-2xl">
         <a href="{{ route('marketplace.index') }}"
             class="flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-lg min-w-0 {{ request()->routeIs('marketplace.*') ? 'text-primary-700 dark:text-gold-400 font-bold' : 'text-gray-600 dark:text-gray-400' }}">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+            </svg>
             <span class="mt-0.5 truncate max-w-full">{{ __('common.nav.marketplace') }}</span>
         </a>
 
@@ -701,17 +745,28 @@
             @if (auth()->user()->isFarmer())
                 <a href="{{ route('farmer.dashboard') }}"
                     class="flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-lg min-w-0 {{ request()->routeIs('farmer.dashboard') ? 'text-primary-700 dark:text-gold-400 font-bold' : 'text-gray-600 dark:text-gray-400' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                    </svg>
                     <span class="mt-0.5 truncate max-w-full">{{ __('common.nav.farmer_dashboard') }}</span>
                 </a>
                 <a href="{{ route('listings.create') }}"
                     class="flex flex-col items-center justify-center min-h-[44px] py-1 px-1 mx-1 rounded-xl bg-primary-800 text-gold-400 font-bold shadow-sm min-w-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
                     <span class="mt-0.5 truncate max-w-full">{{ __('common.nav.create_listing') }}</span>
                 </a>
                 <a href="{{ route('bids.my') }}"
                     class="relative flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-lg min-w-0 {{ request()->routeIs('bids.my') ? 'text-primary-700 dark:text-gold-400 font-bold' : 'text-gray-700 dark:text-gray-300' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                    </svg>
                     <span class="mt-0.5 truncate max-w-full">{{ __('common.nav.my_bids') }}</span>
                     @if (($navBidsBadgeCount ?? 0) > 0)
                         <span
@@ -721,12 +776,20 @@
             @else
                 <a href="{{ route('market-prices.index') }}"
                     class="flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-lg min-w-0 {{ request()->routeIs('market-prices.*') ? 'text-primary-700 dark:text-gold-400 font-bold' : 'text-gray-600 dark:text-gray-400' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                    </svg>
                     <span class="mt-0.5 truncate max-w-full">{{ __('common.nav.market_prices') }}</span>
                 </a>
                 <a href="{{ route('bids.my') }}"
                     class="relative flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-lg min-w-0 {{ request()->routeIs('bids.my') ? 'text-primary-700 dark:text-gold-400 font-bold' : 'text-gray-700 dark:text-gray-300' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                    </svg>
                     <span class="mt-0.5 truncate max-w-full">{{ __('common.nav.my_bids') }}</span>
                     @if (($navBidsBadgeCount ?? 0) > 0)
                         <span
@@ -735,24 +798,40 @@
                 </a>
                 <a href="{{ route('points.index') }}"
                     class="flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-lg min-w-0 text-primary-700 dark:text-gold-400 font-bold">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
                     <span class="mt-0.5 truncate max-w-full">{{ __('points.label') }}</span>
                 </a>
             @endif
         @else
             <a href="{{ route('market-prices.index') }}"
                 class="flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-lg min-w-0 {{ request()->routeIs('market-prices.*') ? 'text-primary-700 dark:text-gold-400 font-bold' : 'text-gray-600 dark:text-gray-400' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                </svg>
                 <span class="mt-0.5 truncate max-w-full">{{ __('common.nav.market_prices') }}</span>
             </a>
             <a href="{{ route('wanted.index') }}"
                 class="flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-lg min-w-0 {{ request()->routeIs('wanted.*') ? 'text-primary-700 dark:text-gold-400 font-bold' : 'text-gray-600 dark:text-gray-400' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46" /></svg>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46" />
+                </svg>
                 <span class="mt-0.5 truncate max-w-full">{{ __('common.nav.wanted_board') }}</span>
             </a>
             <a href="{{ route('login') }}"
                 class="flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-lg min-w-0 text-gray-600 dark:text-gray-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" /></svg>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                </svg>
                 <span class="mt-0.5 truncate max-w-full">{{ __('common.nav.login') }}</span>
             </a>
         @endauth
@@ -832,7 +911,8 @@
                                     </div>
                                     <p
                                         class="text-sm font-bold text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">
-                                        {{ \App\Support\LocaleHelper::currency() }} {{ number_format((float) $modalPack->price_rs, 2) }}
+                                        {{ \App\Support\LocaleHelper::currency() }}
+                                        {{ number_format((float) $modalPack->price_rs, 2) }}
                                     </p>
                                 </div>
 

@@ -1,14 +1,14 @@
 <?php
 
 return [
-    'app_name' => 'Govipola Bidding Platform',
-    'tagline' => 'Sri Lanka’s Trusted Semi-Blind Agricultural Bidding Marketplace',
+    'app_name' => 'Govipola Marketplace',
+    'tagline' => 'Sri Lanka’s Trusted Semi-Blind Agricultural Price Offer Marketplace',
     'nav' => [
         'marketplace' => 'Marketplace',
         'market_prices' => 'Prices',
         'wanted_board' => 'Wanted',
         'alerts' => 'Alerts',
-        'my_bids' => 'My Bids',
+        'my_bids' => 'My Offers',
         'sales_notebook' => 'Sales Book',
         'gate_qr' => 'Gate QR',
         'install_app' => 'Install App',

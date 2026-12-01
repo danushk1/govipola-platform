@@ -184,20 +184,20 @@ class BiddingService
                 $qtyKg = number_format((float) $bid->requested_quantity_kg, 0);
                 if ($bid->listing->isVehicle()) {
                     $actionHeader = $wasUpdated
-                        ? '🔄 *ඔබේ වාහන දැන්වීමට ලැබුණු ලංසුවක් යාවත්කාලීන විය!*'
-                        : '📩 *ඔබේ වාහන දැන්වීමට නව ලංසුවක් ලැබී ඇත!*';
+                        ? '🔄 *ඔබේ වාහන දැන්වීමට ලැබුණු මිල යෝජනාවක් යාවත්කාලීන විය!*'
+                        : '📩 *ඔබේ වාහන දැන්වීමට නව මිල යෝජනාවක් ලැබී ඇත!*';
 
                     $waMessage = "{$actionHeader}\n\n"
                         . "🚜 වාහනය: {$bid->listing->localizedListingTitle()}\n"
                         . "👤 ගැණුම්කරු: {$buyer->name}" . ($buyer->city ? " ({$buyer->city})" : '') . "\n"
-                        . "💰 ලංසු මුදල: රු. {$priceRs}\n"
-                        . "📊 දැනට මුළු සක්‍රිය ලංසු: {$activeBidsCount}\n\n"
-                        . "ලංසු බලා අනුමත කිරීමට පිවිසෙන්න:\n"
+                        . "💰 යෝජිත මිල: රු. {$priceRs}\n"
+                        . "📊 දැනට මුළු සක්‍රිය මිල යෝජනා: {$activeBidsCount}\n\n"
+                        . "මිල යෝජනා බලා අනුමත කිරීමට පිවිසෙන්න:\n"
                         . route('farmer.dashboard');
                 } else {
                     $actionHeader = $wasUpdated
-                        ? '🔄 *ඔබේ අස්වැන්නට ලැබුණු ලංසුවක් යාවත්කාලීන විය!*'
-                        : '📩 *ඔබේ අස්වැන්නට නව ලංසුවක් ලැබී ඇත!*';
+                        ? '🔄 *ඔබේ අස්වැන්නට ලැබුණු මිල යෝජනාවක් යාවත්කාලීන විය!*'
+                        : '📩 *ඔබේ අස්වැන්නට නව මිල යෝජනාවක් ලැබී ඇත!*';
 
                     $waMessage = "{$actionHeader}\n\n"
                         . "🌾 අස්වැන්න: {$bid->listing->crop_name}\n"
@@ -205,8 +205,8 @@ class BiddingService
                         . "📦 ප්‍රමාණය: {$qtyKg} kg\n"
                         . "💰 මිල: රු. {$priceRs}/kg\n"
                         . "💵 මුළු වටිනාකම: රු. {$totalRs}\n"
-                        . "📊 දැනට මුළු සක්‍රිය ලංසු: {$activeBidsCount}\n\n"
-                        . "ලංසු බලා අනුමත කිරීමට පිවිසෙන්න:\n"
+                        . "📊 දැනට මුළු සක්‍රිය මිල යෝජනා: {$activeBidsCount}\n\n"
+                        . "මිල යෝජනා බලා අනුමත කිරීමට පිවිසෙන්න:\n"
                         . route('farmer.dashboard');
                 }
 
@@ -302,7 +302,7 @@ class BiddingService
             $priceRs = number_format((float) $acceptedBid->bid_amount_per_kg, 2);
             $totalRs = number_format($acceptedBid->totalValue(), 2);
 
-            $winnerWaMsg = "🎉 *සුබ පැතුම්! ඔබගේ ලංසුව අනුමත කරන ලදී!*\n\n"
+            $winnerWaMsg = "🎉 *සුබ පැතුම්! ඔබගේ මිල යෝජනාව අනුමත කරන ලදී!*\n\n"
                 . "🌾 අස්වැන්න: {$freshListing->crop_name}\n"
                 . "📦 ප්‍රමාණය: {$qtyKg} kg @ රු. {$priceRs}/kg\n"
                 . "💵 මුළු වටිනාකම: රු. {$totalRs}\n\n"
@@ -330,14 +330,14 @@ class BiddingService
 
                 if ($wasClosed) {
                     $thankYouMsg = "🙏 *ස්තූතියි {$otherBuyer->name}!*\n\n"
-                        . "🌾 '{$freshListing->crop_name}' ({$freshListing->district}) අස්වැන්න සඳහා ඔබ ලංසුවක් තැබීම ගැන බෙහෙවින් ස්තූතිවන්ත වෙමු.\n\n"
+                        . "🌾 '{$freshListing->crop_name}' ({$freshListing->district}) අස්වැන්න සඳහා ඔබ මිල යෝජනාවක් ඉදිරිපත් කිරීම ගැන බෙහෙවින් ස්තූතිවන්ත වෙමු.\n\n"
                         . "මෙම අස්වැන්න ගොවියා විසින් අනුමත කර අවසන් කර ඇත. ඔබට අවශ්‍ය වෙනත් අලුත් අස්වනු සඳහා Govipola වෙළඳපොළ පරීක්ෂා කරන්න:\n"
                         . route('marketplace.index');
                 } else {
                     $remainingKg = number_format((float) $freshListing->available_quantity_kg, 0);
                     $thankYouMsg = "🙏 *ස්තූතියි {$otherBuyer->name}!*\n\n"
-                        . "🌾 '{$freshListing->crop_name}' ({$freshListing->district}) අස්වැන්න සඳහා ලංසු තැබීම ගැන ස්තූතිවන්ත වෙමු.\n\n"
-                        . "එහි කොටසක් ගොවියා විසින් අනුමත කර ඇති අතර, තවමත් *{$remainingKg} kg* ඉතිරිව ඇත. ඔබගේ ලංසුව තවමත් සක්‍රියව පවතී!\n"
+                        . "🌾 '{$freshListing->crop_name}' ({$freshListing->district}) අස්වැන්න සඳහා මිල යෝජනාවක් ඉදිරිපත් කිරීම ගැන ස්තූතිවන්ත වෙමු.\n\n"
+                        . "එහි කොටසක් ගොවියා විසින් අනුමත කර ඇති අතර, තවමත් *{$remainingKg} kg* ඉතිරිව ඇත. ඔබගේ මිල යෝජනාව තවමත් සක්‍රියව පවතී!\n"
                         . route('bids.my');
                 }
 

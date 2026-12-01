@@ -58,14 +58,14 @@
         </div>
 
         <p class="text-xs font-bold text-gray-800 mt-6">
-            {{ $isEn ? 'Scan with your camera to view harvests & place bids' : 'කැමරාවෙන් Scan කර අස්වනු සහ ලංසු තොරතුරු බලන්න' }}
+            {{ $isEn ? 'Scan with your camera to view harvests & submit offers' : 'කැමරාවෙන් Scan කර අස්වනු සහ මිල යෝජනා තොරතුරු බලන්න' }}
         </p>
         <p class="text-[11px] font-mono text-gray-400 mt-1 break-all">
             {{ $shopUrl }}
         </p>
 
         <div class="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-[10px] text-gray-400">
-            <span>Govipola Bidding Platform</span>
+            <span>Govipola Marketplace</span>
             <span>www.govipola.lk</span>
         </div>
     </div>

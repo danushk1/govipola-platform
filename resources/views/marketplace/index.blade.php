@@ -365,7 +365,7 @@
                     <option value="recommended" @selected(($filters['sort'] ?? 'recommended') === 'recommended')>Recommended</option>
                     <option value="newest" @selected(($filters['sort'] ?? '') === 'newest')>Newest</option>
                     <option value="ending_soon" @selected(($filters['sort'] ?? '') === 'ending_soon')>Ending Soon</option>
-                    <option value="most_bids" @selected(($filters['sort'] ?? '') === 'most_bids')>Most Bids</option>
+                    <option value="most_bids" @selected(($filters['sort'] ?? '') === 'most_bids')>{{ app()->getLocale() === 'si' ? 'වැඩිම මිල යෝජනා' : 'Most Offers' }}</option>
                 </select>
 
                 <button type="submit" class="btn-primary !min-h-[40px] !px-4 !py-1.5 text-xs font-bold cursor-pointer">
@@ -441,7 +441,7 @@
                             <option value="recommended" @selected(($filters['sort'] ?? 'recommended') === 'recommended')>Recommended</option>
                             <option value="newest" @selected(($filters['sort'] ?? '') === 'newest')>Newest</option>
                             <option value="ending_soon" @selected(($filters['sort'] ?? '') === 'ending_soon')>Ending Soon</option>
-                            <option value="most_bids" @selected(($filters['sort'] ?? '') === 'most_bids')>Most Bids</option>
+                            <option value="most_bids" @selected(($filters['sort'] ?? '') === 'most_bids')>{{ app()->getLocale() === 'si' ? 'වැඩිම මිල යෝජනා' : 'Most Offers' }}</option>
                         </select>
                     </div>
 

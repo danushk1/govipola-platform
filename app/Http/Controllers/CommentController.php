@@ -71,7 +71,7 @@ class CommentController extends Controller
         );
 
         if ($isPendingModeration) {
-            return redirect()->route('listings.show', $listing)->with('info', 'ඔබගේ ප්‍රශ්නය ලංසු මුදලක් පිළිබඳව සඳහන් වන බැවින් පරිපාලන අනුමැතිය සඳහා යොමු කරන ලදී.');
+            return redirect()->route('listings.show', $listing)->with('info', 'ඔබගේ ප්‍රශ්නය මිල යෝජනාවක් පිළිබඳව සඳහන් වන බැවින් පරිපාලන අනුමැතිය සඳහා යොමු කරන ලදී.');
         }
 
         return redirect()->route('listings.show', $listing)->with('success', 'ඔබගේ ප්‍රශ්නය සාර්ථකව පළ කරන ලදී.');

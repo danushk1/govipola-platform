@@ -50,6 +50,8 @@ Route::get('/qa/switch/{role}', [QaSwitcherController::class, 'switchTo'])->name
 Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
 Route::get('/points-policy', [LegalController::class, 'pointsPolicy'])->name('legal.points');
+Route::view('/points-packages', 'legal.points-packages')->name('legal.points-packages');
+Route::view('/refund-policy', 'legal.refund-policy')->name('legal.refund');
 Route::get('/about', [LegalController::class, 'about'])->name('legal.about');
 Route::get('/contact', [LegalController::class, 'contact'])->name('legal.contact');
 Route::get('/help', [LegalController::class, 'help'])->name('legal.help');

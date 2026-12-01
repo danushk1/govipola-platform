@@ -5,9 +5,12 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <div class="flex flex-wrap items-center gap-3">
-                        <span class="inline-flex h-3.5 w-3.5 rounded-full {{ $status === 'connected' ? 'bg-emerald-500 animate-pulse' : ($status === 'waiting_qr' ? 'bg-amber-500 animate-ping' : 'bg-rose-500') }}"></span>
+                        <span class="inline-flex h-3.5 w-3.5 rounded-full {{ !$gatewayOnline ? 'bg-rose-500' : ($status === 'connected' ? 'bg-emerald-500 animate-pulse' : ($status === 'waiting_qr' ? 'bg-amber-500 animate-ping' : 'bg-rose-500')) }}"></span>
                         <h2 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                            Status: <span class="capitalize {{ $status === 'connected' ? 'text-emerald-600 dark:text-emerald-400 font-extrabold' : '' }}">{{ str_replace('_', ' ', $status) }}</span>
+                            Status:
+                            <span class="capitalize {{ !$gatewayOnline ? 'text-rose-600 dark:text-rose-400 font-extrabold' : ($status === 'connected' ? 'text-emerald-600 dark:text-emerald-400 font-extrabold' : '') }}">
+                                {{ !$gatewayOnline ? 'Offline (Saved: ' . str_replace('_', ' ', $status) . ')' : str_replace('_', ' ', $status) }}
+                            </span>
                         </h2>
                         <span class="rounded-full px-2.5 py-0.5 text-xs font-bold {{ $gatewayOnline ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300' }}">
                             {{ $gatewayOnline ? '● Node Daemon Online (Port 3000)' : '○ Node Daemon Offline' }}
@@ -79,31 +82,30 @@
             </div>
         @endif
 
-        {{-- Offline Help + Quick Sandbox Mode Card (when Node daemon is off or disconnected) --}}
-        @if($status !== 'connected')
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                @if(! $gatewayOnline)
-                    <div class="rounded-2xl border border-amber-300/60 bg-amber-50/50 dark:bg-amber-950/20 p-5 text-sm space-y-2">
-                        <h3 class="font-bold text-amber-900 dark:text-amber-300">⚠️ Start Node.js Gateway for Real Phone Scan</h3>
-                        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
-                            To generate a genuine scannable WhatsApp Web QR code, the Node.js <code>wa-gateway</code> process must be running on port 3000:
-                        </p>
-                        <pre class="rounded-lg bg-gray-900 text-emerald-400 p-2.5 text-xs font-mono overflow-x-auto">cd wa-gateway && node index.js</pre>
-                        <p class="text-[11px] text-gray-500 dark:text-gray-400">Once started, click <strong>Get WhatsApp QR</strong> above.</p>
-                    </div>
-                @endif
+        {{-- Always warn clearly when Node.js wa-gateway daemon is offline (even if DB still has an old connected row) --}}
+        @if(! $gatewayOnline)
+            <div class="rounded-2xl border-2 border-rose-300 dark:border-rose-700/70 bg-rose-50/70 dark:bg-rose-950/30 p-5 text-sm space-y-2">
+                <h3 class="font-bold text-rose-900 dark:text-rose-300">⚠️ Node.js WhatsApp Gateway (Port 3000) is Offline</h3>
+                <p class="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
+                    No WhatsApp OTP, bid alert, or test messages can be delivered while the Node.js <code>wa-gateway</code> process is stopped (even if the database remembers an older linked session). Start the gateway service on port 3000:
+                </p>
+                <pre class="rounded-lg bg-gray-900 text-emerald-400 p-2.5 text-xs font-mono overflow-x-auto">cd wa-gateway && node index.js</pre>
+                <p class="text-[11px] text-gray-600 dark:text-gray-400">Once started, click <strong>Refresh</strong> above (saved QR auth resumes automatically if still valid, or click <strong>Get WhatsApp QR</strong>).</p>
+            </div>
+        @endif
 
-                <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5 space-y-3 {{ $gatewayOnline ? 'md:col-span-2' : '' }}">
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">⚡ Sandbox / Demo Connect (Testing Only)</h3>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">
-                        Link a simulated number in local testing mode to test Govipola order &amp; bid alert logs without a physical phone:
-                    </p>
-                    <div class="flex gap-2">
-                        <input type="text" wire:model="manualPairPhone" placeholder="+94770000001" class="text-xs rounded-lg border border-gray-300 dark:border-gray-700 dark:bg-gray-800 px-3 py-2 w-full font-mono text-gray-900 dark:text-white">
-                        <x-filament::button wire:click="connectSimulatedSession" color="warning" size="sm">
-                            Activate Sandbox
-                        </x-filament::button>
-                    </div>
+        {{-- Quick Sandbox Mode Card (when disconnected) --}}
+        @if($status !== 'connected')
+            <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5 space-y-3">
+                <h3 class="text-sm font-bold text-gray-900 dark:text-white">⚡ Sandbox / Demo Connect (Testing Only)</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Link a simulated number in local testing mode to test Govipola order &amp; bid alert logs without a physical phone:
+                </p>
+                <div class="flex gap-2">
+                    <input type="text" wire:model="manualPairPhone" placeholder="+94770000001" class="text-xs rounded-lg border border-gray-300 dark:border-gray-700 dark:bg-gray-800 px-3 py-2 w-full font-mono text-gray-900 dark:text-white">
+                    <x-filament::button wire:click="connectSimulatedSession" color="warning" size="sm">
+                        Activate Sandbox
+                    </x-filament::button>
                 </div>
             </div>
         @endif

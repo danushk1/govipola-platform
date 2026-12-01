@@ -8,7 +8,7 @@ return [
     'buy_points' => 'Buy Points',
     'points_history' => 'Points History',
     'cost' => 'Required Points',
-    'bid_cost' => 'Placing a bid costs :count Points',
+    'bid_cost' => 'Submitting a price offer costs :count Points',
     'extra_slot_cost' => 'An extra listing slot costs :count Points',
     'insufficient_points' => 'Insufficient points balance. Please purchase points to continue.',
     'trial_granted' => 'Welcome! You received :count free trial Points upon verification.',

@@ -137,7 +137,7 @@ class PointsService
                     . "➕ එකතු කළ ලකුණු: +{$result->points} Points (රු. {$amountFormatted})\n"
                     . "💰 නව ශේෂය: {$buyer->points_balance} Points\n"
                     . "🔖 යොමු අංකය: {$result->id}\n\n"
-                    . "දැන් ඔබට Govipola හරහා ලංසු තැබීම ආරම්භ කළ හැක:\n"
+                    . "දැන් ඔබට Govipola හරහා මිල යෝජනා ඉදිරිපත් කිරීම ආරම්භ කළ හැක:\n"
                     . route('points.index');
 
                 try {

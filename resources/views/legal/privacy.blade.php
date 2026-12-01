@@ -29,10 +29,10 @@
                         <strong>National Identity Card (NIC):</strong> Stored strictly encrypted at rest using AES-256-GCM, with a keyed cryptographic HMAC blind index for duplicate prevention.
                     </li>
                     <li>
-                        <strong>Mobile Phone Number:</strong> Verified via OTP. Phone numbers are only shared between the farmer and the winning buyer once a bid is officially accepted.
+                        <strong>Mobile Phone Number:</strong> Verified via OTP. Phone numbers are only shared between the farmer and the accepted buyer once a price offer is officially accepted.
                     </li>
                     <li>
-                        <strong>Semi-Blind Bid Leaderboard:</strong> Public users and competing bidders never see your exact bid price or full identity (masked format only, with competitor prices shown as Rs. *** 🔒).
+                        <strong>Semi-Blind Offer Leaderboard:</strong> Public users and competing buyers never see your exact offer price or full identity (masked format only, with competitor prices shown as Rs. *** 🔒).
                     </li>
                 </ul>
 
@@ -43,7 +43,7 @@
 
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">4. Immutable Audit Logging</h2>
                 <p>
-                    For fraud prevention and dispute resolution, bid acceptances, rejections, and moderation actions are stored in append-only audit logs.
+                    For fraud prevention and dispute resolution, offer acceptances, rejections, and moderation actions are stored in append-only audit logs.
                 </p>
             @else
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">1. ශ්‍රී ලංකා පුද්ගලික දත්ත ආරක්ෂණ ප්‍රතිපත්තිය</h2>
@@ -57,10 +57,10 @@
                         <strong>ජාතික හැඳුනුම්පත් අංකය (NIC):</strong> ඔබගේ හැඳුනුම්පත් අංකය දත්ත සමුදාය තුළ ගබඩා කරනු ලබන්නේ AES-256-GCM මඟින් සංකේතනය (Encrypted at rest) කිරීමෙන් අනතුරුව පමණි. ද්විත්ව ලියාපදිංචිවීම් වැළැක්වීම සඳහා ක්‍රිප්ටෝග්‍රැෆික් හැෂ් (HMAC Blind Index) එකක් පමණක් සෙවුම් සඳහා යොදාගැනේ.
                     </li>
                     <li>
-                        <strong>දුරකථන අංකය:</strong> OTP (One-Time Password) හරහා තහවුරු කරනු ලබන අතර, ලංසුවක් ජයග්‍රහණය කළ විට පමණක් ගොවියා සහ ජයග්‍රාහී ගැනුම්කරු අතර එකිනෙකාගේ අංක හුවමාරු වේ.
+                        <strong>දුරකථන අංකය:</strong> OTP (One-Time Password) හරහා තහවුරු කරනු ලබන අතර, මිල යෝජනාවක් අනුමත කළ විට පමණක් ගොවියා සහ අනුමත ගැනුම්කරු අතර එකිනෙකාගේ අංක හුවමාරු වේ.
                     </li>
                     <li>
-                        <strong>අර්ධ-රහස්‍ය ලංසු පුවරුව (Semi-blind Leaderboard):</strong> වෙනත් ගැනුම්කරුවන්ට හෝ මහජනතාවට ඔබගේ ලංසු මිල හෝ සම්පූර්ණ අනන්‍යතාවය කිසිවිටෙකත් ප්‍රදර්ශනය නොකෙරේ (නම සහ දුරකථනය සඟවා Nimal T. - 077****452 ලෙස සහ මිල රු. *** 🔒 ලෙස පමණක් පෙන්වනු ලැබේ).
+                        <strong>අර්ධ-රහස්‍ය මිල යෝජනා පුවරුව (Semi-blind Leaderboard):</strong> වෙනත් ගැනුම්කරුවන්ට හෝ මහජනතාවට ඔබගේ මිල යෝජනාව හෝ සම්පූර්ණ අනන්‍යතාවය කිසිවිටෙකත් ප්‍රදර්ශනය නොකෙරේ (නම සහ දුරකථනය සඟවා Nimal T. - 077****452 ලෙස සහ මිල රු. *** 🔒 ලෙස පමණක් පෙන්වනු ලැබේ).
                     </li>
                 </ul>
 
@@ -71,7 +71,7 @@
 
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">4. විගණන ලඝු-සටහන් (Audit Logging)</h2>
                 <p>
-                    ආරක්ෂාව සහ වංචා වැළැක්වීම සඳහා සියලුම ලංසු භාරගැනීම්, ප්‍රතික්ෂේප කිරීම් සහ පරිපාලන තීරණ සංශෝධනය කළ නොහැකි විගණන සටහන් (Immutable Audit Logs) ලෙස සුරක්ෂිතව පවත්වාගනු ලැබේ.
+                    ආරක්ෂාව සහ වංචා වැළැක්වීම සඳහා සියලුම මිල යෝජනා භාරගැනීම්, ප්‍රතික්ෂේප කිරීම් සහ පරිපාලන තීරණ සංශෝධනය කළ නොහැකි විගණන සටහන් (Immutable Audit Logs) ලෙස සුරක්ෂිතව පවත්වාගනු ලැබේ.
                 </p>
             @endif
         </div>

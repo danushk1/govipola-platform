@@ -35,7 +35,7 @@ class ListingSoldToHigherBidNotification extends Notification
         return [
             'type' => 'listing_sold_higher',
             'title' => 'අස්වැන්න ඉහළ වටිනාකමකට අලෙවි විය',
-            'message' => 'ස්තූතියි! මෙම අස්වැන්න ඔබ ලංසු තැබූ මිලට වඩා වැඩි වටිනාකමකට අලෙවි විය. ඔබට අවශ්‍ය තවත් අස්වනු පහතින් පරීක්ෂා කර ඔබේ වටිනාකම ලබා දෙන්න.',
+            'message' => 'ස්තූතියි! මෙම අස්වැන්න ඔබ යොමු කළ මිලට වඩා වැඩි වටිනාකමකට අලෙවි විය. ඔබට අවශ්‍ය තවත් අස්වනු පහතින් පරීක්ෂා කර ඔබේ මිල යොමු කරන්න.',
             'listing_id' => $this->listing->id,
             'listing_title' => $this->listing->crop_name,
             // Intentionally omit winning price and winner identity for semi-blind confidentiality

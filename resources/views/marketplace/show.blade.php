@@ -38,7 +38,7 @@
     @if($showSoldBanner)
         <div class="mb-6 animate-fade-up rounded-2xl border border-amber-400/50 bg-amber-50 dark:bg-amber-950/40 p-5 shadow-sm">
             <p class="font-display text-lg font-bold text-gray-900 dark:text-amber-200">
-                {{ $isEn ? 'This listing has been closed or sold above your offer.' : 'ස්තූතියි! මෙම දැන්වීම ඔබ ලංසු තැබූ මිලට වඩා වැඩි වටිනාකමකට අලෙවි විය.' }}
+                {{ $isEn ? 'This listing has been closed or sold above your offer.' : 'ස්තූතියි! මෙම දැන්වීම ඔබ යොමු කළ මිලට වඩා වැඩි වටිනාකමකට අලෙවි විය.' }}
             </p>
             <p class="mt-1 text-sm text-gray-700 dark:text-amber-300/80">
                 {{ $isEn ? 'Winning price and buyer identity are never revealed to the public or losing bidders.' : 'ජයග්‍රාහී මිල සහ ගැනුම්කරුගේ තොරතුරු රහසිගතව තබා ඇත.' }}
@@ -193,12 +193,12 @@
                     <div class="rounded-3xl border-2 border-emerald-500 bg-gradient-to-br from-emerald-50 to-green-100/80 dark:from-emerald-950/60 dark:to-darkbg-800 p-5 text-emerald-950 dark:text-emerald-100 shadow-lg space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <span class="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1 text-xs font-extrabold text-white">
-                                🎉 {{ $isEn ? 'Offer Accepted / Won!' : 'ලංසුව අනුමතයි!' }}
+                                🎉 {{ $isEn ? 'Offer Accepted / Won!' : 'මිල යෝජනාව අනුමතයි!' }}
                             </span>
-                            <a href="{{ route('bids.my') }}" class="text-xs font-bold text-emerald-700 dark:text-gold-400 hover:underline">{{ $isEn ? 'My Bids →' : 'මගේ ලංසු →' }}</a>
+                            <a href="{{ route('bids.my') }}" class="text-xs font-bold text-emerald-700 dark:text-gold-400 hover:underline">{{ $isEn ? 'My Offers →' : 'මගේ මිල යෝජනා →' }}</a>
                         </div>
                         <p class="text-sm font-bold">
-                            {{ $isEn ? 'Your offer of Rs. ' . number_format((float)$myLatestBid->bid_amount_per_kg, 0) . ' was accepted!' : 'රු. ' . number_format((float)$myLatestBid->bid_amount_per_kg, 0) . ' සඳහා ඔබේ ලංසුව අනුමත කර ඇත!' }}
+                            {{ $isEn ? 'Your offer of Rs. ' . number_format((float)$myLatestBid->bid_amount_per_kg, 0) . ' was accepted!' : 'රු. ' . number_format((float)$myLatestBid->bid_amount_per_kg, 0) . ' සඳහා ඔබේ මිල යෝජනාව අනුමත කර ඇත!' }}
                         </p>
                         @if($seller?->phone)
                             <a href="tel:{{ $seller->phone }}" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 text-xs font-extrabold text-white shadow">
@@ -214,10 +214,10 @@
                      @endif>
                     <div>
                         <h2 class="font-display text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white">
-                            {{ $isEn ? 'Live bids' : ($isTa ? 'நேரடி ஏலங்கள்' : 'සජීවී ලංසු (Live bids)') }}
+                            {{ $isEn ? 'Live offers' : ($isTa ? 'நேரடி விலை முன்மொழிவுகள்' : 'සජීවී මිල යෝජනා (Live offers)') }}
                         </h2>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                            {{ $isEn ? 'Prices of other bidders are hidden.' : 'අනෙකුත් ලංසුකරුවන්ගේ මිල ගණන් රහසිගතව පවතී.' }}
+                            {{ $isEn ? 'Prices of other buyers are hidden.' : 'අනෙකුත් ගැනුම්කරුවන්ගේ මිල ගණන් රහසිගතව පවතී.' }}
                         </p>
                     </div>
 
@@ -267,7 +267,7 @@
                             @endif
                         @empty
                             <div class="rounded-2xl border border-dashed border-gray-200 dark:border-gray-700 p-5 text-center text-xs text-gray-500 dark:text-gray-400">
-                                {{ $isEn ? 'No bids placed yet — be the first to submit an offer!' : 'තවමත් ලංසු නොමැත — පළමු ලංසුව ඔබ තබන්න!' }}
+                                {{ $isEn ? 'No offers submitted yet — be the first to submit your price!' : 'තවමත් මිල යෝජනා නොමැත — පළමු මිල යෝජනාව ඔබ යොමු කරන්න!' }}
                             </div>
                         @endforelse
                     </div>
@@ -277,7 +277,7 @@
                             @if($myRank === 1)
                                 {{ $isEn ? 'You are #1 — currently holding the leading offer.' : 'ඔබ දැනට #1 මුල් ස්ථානයේ සිටී.' }}
                             @else
-                                {{ $isEn ? "You are #{$myRank}. Raise your bid to move to #1." : "ඔබ #{$myRank} ස්ථානයේ සිටී. #1 ස්ථානයට යාමට ලංසුව වැඩි කරන්න." }}
+                                {{ $isEn ? "You are #{$myRank}. Raise your offer to move to #1." : "ඔබ #{$myRank} ස්ථානයේ සිටී. #1 ස්ථානයට යාමට ඔබේ මිල වැඩි කරන්න." }}
                             @endif
                         </p>
                     @endif
@@ -308,7 +308,7 @@
 
                             <div>
                                 <label for="vehicle-bid-input" class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                                    {{ $isEn ? 'Your bid (Rs.)' : 'ඔබේ ලංසුව (රු.)' }}
+                                    {{ $isEn ? 'Your Price Offer (Rs.)' : 'ඔබේ මිල (රු.)' }}
                                 </label>
                                 <input id="vehicle-bid-input"
                                        type="number"
@@ -326,18 +326,18 @@
 
                             <button type="submit"
                                     class="w-full min-h-[44px] rounded-xl border border-gray-300 dark:border-gray-600 bg-primary-700 hover:bg-primary-800 text-white font-bold text-sm shadow-sm transition cursor-pointer">
-                                {{ $myBid ? ($isEn ? 'Update bid' : 'ලංසුව යාවත්කාලීන කරන්න') : ($isEn ? 'Place bid' : 'ලංසුව තබන්න') }}
+                                {{ $myBid ? ($isEn ? 'Update your price' : 'ඔබේ මිල යාවත්කාලීන කරන්න') : ($isEn ? 'Submit your price' : 'ඔබේ මිල යොමු කරන්න') }}
                             </button>
 
                             <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
-                                {{ $isEn ? 'Costs 1 Bid Point (Rs. 10) per active bid placement. Competitor prices remain hidden.' : 'ලංසුවක් තැබීමට ලකුණු 1ක් (රු. 10) වැයවේ. අනෙකුත් මිල ගණන් රහසිගතයි.' }}
+                                {{ $isEn ? 'Costs 1 Point (Rs. 1.50) per active price offer. Competitor prices remain hidden.' : 'මිල යෝජනාවක් යොමු කිරීමට ලකුණු 1ක් (රු. 1.50) වැයවේ. අනෙකුත් මිල ගණන් රහසිගතයි.' }}
                             </p>
                         </form>
 
                         {{-- Anti-typo confirmation modal --}}
                         <div x-show="showConfirmModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
                             <div class="w-full max-w-md rounded-2xl bg-white dark:bg-darkbg-800 border border-gray-200 dark:border-gray-700 p-6 shadow-2xl text-gray-900 dark:text-white">
-                                <h3 class="font-display text-lg font-bold text-amber-600">⚠️ {{ $isEn ? 'Confirm High Bid Amount' : 'මිල තහවුරු කිරීම' }}</h3>
+                                <h3 class="font-display text-lg font-bold text-amber-600">⚠️ {{ $isEn ? 'Confirm High Offer Amount' : 'මිල තහවුරු කිරීම' }}</h3>
                                 <p class="mt-2 text-sm text-gray-700 dark:text-gray-200">
                                     {{ $isEn ? 'Your offer is more than 3x the asking price. Please confirm this is not a typo.' : 'ඔබ ඇතුළත් කළ මිල අපේක්ෂිත මිල මෙන් 3 ගුණයකට වඩා වැඩියි. මෙය නිවැරදිද?' }}
                                 </p>
@@ -491,7 +491,7 @@
                         </div>
 
                         @php
-                            $shareText = "Govipola Bidding Market: {$displayTitle} (" . number_format((float)$listing->available_quantity_kg, 0) . " kg - {$listing->city}): " . route('listings.show', $listing);
+                            $shareText = "Govipola Marketplace: {$displayTitle} (" . number_format((float)$listing->available_quantity_kg, 0) . " kg - {$listing->city}): " . route('listings.show', $listing);
                             $waUrl = "https://wa.me/?text=" . rawurlencode($shareText);
                         @endphp
                         <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-2.5 text-xs font-bold text-white shadow-md transition">
@@ -508,14 +508,14 @@
                     <div class="rounded-3xl border-2 border-emerald-500 bg-gradient-to-br from-emerald-50 to-green-100/80 dark:from-emerald-950/60 dark:to-darkbg-800 p-5 text-emerald-950 dark:text-emerald-100 shadow-lg space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <span class="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1 text-xs font-extrabold text-white">
-                                🎉 {{ $isEn ? 'Bid Approved / Won!' : 'ලංසුව අනුමතයි!' }}
+                                🎉 {{ $isEn ? 'Offer Approved / Won!' : 'මිල යෝජනාව අනුමතයි!' }}
                             </span>
                             <a href="{{ route('bids.my') }}" class="text-xs font-bold text-emerald-700 dark:text-gold-400 hover:underline">
-                                {{ $isEn ? 'All My Bids →' : 'මගේ ලංසු →' }}
+                                {{ $isEn ? 'All My Offers →' : 'මගේ මිල යෝජනා →' }}
                             </a>
                         </div>
                         <p class="text-sm font-bold">
-                            {{ $isEn ? 'Your bid of Rs. ' . number_format((float)$myLatestBid->bid_amount_per_kg, 2) . '/kg (' . number_format((float)$myLatestBid->requested_quantity_kg, 0) . ' kg) was accepted!' : 'රු. ' . number_format((float)$myLatestBid->bid_amount_per_kg, 2) . '/kg (' . number_format((float)$myLatestBid->requested_quantity_kg, 0) . ' kg) සඳහා ඔබේ ලංසුව අනුමත කර ඇත!' }}
+                            {{ $isEn ? 'Your offer of Rs. ' . number_format((float)$myLatestBid->bid_amount_per_kg, 2) . '/kg (' . number_format((float)$myLatestBid->requested_quantity_kg, 0) . ' kg) was accepted!' : 'රු. ' . number_format((float)$myLatestBid->bid_amount_per_kg, 2) . '/kg (' . number_format((float)$myLatestBid->requested_quantity_kg, 0) . ' kg) සඳහා ඔබේ මිල යෝජනාව අනුමත කර ඇත!' }}
                         </p>
                         @if($seller?->phone)
                             <div class="pt-1 flex flex-wrap items-center gap-2">
@@ -527,8 +527,8 @@
                     </div>
                 @elseif($myLatestBid && $myLatestBid->status === 'lost')
                     <div class="rounded-2xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-darkbg-800 p-4 text-xs font-semibold text-gray-700 dark:text-gray-300 flex items-center justify-between gap-2">
-                        <span>🔴 {{ $isEn ? 'Your bid ended — harvest was closed or sold to another offer.' : 'ඔබ තැබූ ලංසුව අවසන් වී ඇත (වෙනත් ඉහළ ලංසුවකට අවසන් විය).' }}</span>
-                        <a href="{{ route('bids.my') }}" class="text-emerald-700 dark:text-gold-400 font-bold hover:underline shrink-0">{{ $isEn ? 'My Bids →' : 'මගේ ලංසු →' }}</a>
+                        <span>🔴 {{ $isEn ? 'Your offer ended — harvest was closed or sold to another offer.' : 'ඔබ යොමු කළ මිල යෝජනාව අවසන් වී ඇත (වෙනත් ඉහළ මිල යෝජනාවකට අවසන් විය).' }}</span>
+                        <a href="{{ route('bids.my') }}" class="text-emerald-700 dark:text-gold-400 font-bold hover:underline shrink-0">{{ $isEn ? 'My Offers →' : 'මගේ මිල යෝජනා →' }}</a>
                     </div>
                 @endif
 
@@ -538,11 +538,11 @@
 
                         <div class="bg-gradient-to-r from-[#0e3813] to-[#1b5e20] p-5 text-white">
                             <div class="flex items-center justify-between">
-                                <h2 class="font-display text-xl font-extrabold">{{ $isEn ? 'Place Your Bid' : ($isTa ? 'ஏலம் இடுங்கள்' : 'ඔබේ ලංසුව තබන්න') }}</h2>
+                                <h2 class="font-display text-xl font-extrabold">{{ $isEn ? 'Submit Your Price' : ($isTa ? 'உங்கள் விலையை முன்மொழியுங்கள்' : 'ඔබේ මිල යොමු කරන්න') }}</h2>
                                 <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-gold-400 border border-white/20">🔒 Semi-Blind</span>
                             </div>
                             <p class="mt-1 text-xs text-emerald-100/90">
-                                {{ $isEn ? 'Costs 1 Bid Point (Rs. 10). No minimum price — competitor bids stay strictly masked.' : 'ලංසුවක් සඳහා ලකුණු 1ක් (රු. 10) වැයවේ. අනෙකුත් ලංසු රහසිගතව පවතී.' }}
+                                {{ $isEn ? 'Costs 1 Point (Rs. 1.50). No minimum price — competitor offers stay strictly masked.' : 'මිල යෝජනාවක් සඳහා ලකුණු 1ක් (රු. 1.50) වැයවේ. අනෙකුත් මිල ගණන් රහසිගතව පවතී.' }}
                             </p>
                         </div>
 
@@ -597,7 +597,7 @@
                                     @if($listing->selling_mode === 'full_only')
                                         <input type="number" name="requested_quantity_kg" value="{{ (float)$listing->available_quantity_kg }}" readonly class="input-field mt-1 bg-gray-100 dark:bg-darkbg-900 font-mono font-bold text-gray-700 dark:text-gray-300 cursor-not-allowed">
                                         <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                                            {{ $isEn ? 'Full lot only — entire available quantity.' : 'සම්පූර්ණ තොගයම සඳහා ලංසු තැබිය යුතුය.' }}
+                                            {{ $isEn ? 'Full lot only — entire available quantity.' : 'සම්පූර්ණ තොගයම සඳහා ඔබේ මිල යොමු කළ යුතුය.' }}
                                         </p>
                                     @else
                                         <input type="number" step="0.01" name="requested_quantity_kg" x-model="qty" min="{{ (float)$listing->min_order_kg }}" max="{{ (float)$listing->available_quantity_kg }}" class="input-field mt-1 font-mono font-bold" required>
@@ -618,9 +618,9 @@
 
                                 <button type="submit" class="btn-primary w-full !py-3 !text-sm font-extrabold shadow-lg cursor-pointer" :disabled="!validQty">
                                     @if($myBid)
-                                        🔄 {{ $isEn ? 'Update Your Bid' : 'ඔබේ ලංසුව යාවත්කාලීන කරන්න' }}
+                                        🔄 {{ $isEn ? 'Update Your Price' : 'ඔබේ මිල යාවත්කාලීන කරන්න' }}
                                     @else
-                                        🚀 {{ $isEn ? 'Submit Bid Now' : 'ලංසුව ඉදිරිපත් කරන්න' }}
+                                        🚀 {{ $isEn ? 'Submit Your Price' : 'ඔබේ මිල යොමු කරන්න' }}
                                     @endif
                                 </button>
                             </form>
@@ -630,20 +630,20 @@
                             <div class="w-full max-w-md rounded-2xl bg-white dark:bg-darkbg-800 border border-gray-200 dark:border-gray-700 p-6 shadow-2xl text-gray-900 dark:text-white animate-fade-up">
                                 <div class="flex items-center gap-3 text-amber-500 mb-4">
                                     <span class="text-3xl">⚠️</span>
-                                    <h3 class="font-display text-lg font-bold">{{ $isEn ? 'Confirm High Bid Price' : 'මිල තහවුරු කිරීම' }}</h3>
+                                    <h3 class="font-display text-lg font-bold">{{ $isEn ? 'Confirm High Offer Price' : 'මිල තහවුරු කිරීම' }}</h3>
                                 </div>
                                 <p class="text-sm font-medium text-gray-700 dark:text-gray-200 leading-relaxed">
                                     {{ $isEn ? 'Your entered price is more than 3x the reference market price. Please verify this is not a typo.' : '⚠️ ඔබ ඇතුළත් කළ මිල සාමාන්‍ය මිලට වඩා ඉතා වැඩියි. මෙය නිවැරදිද?' }}
                                 </p>
                                 <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                                    Your bid: <strong class="text-gold-400">Rs. <span x-text="price"></span>/kg</strong>
+                                    Your offer: <strong class="text-gold-400">Rs. <span x-text="price"></span>/kg</strong>
                                 </p>
                                 <div class="mt-6 flex justify-end gap-3">
                                     <button type="button" @click="showConfirmModal = false" class="btn-secondary !text-xs !py-2">
                                         {{ $isEn ? 'Edit Price' : 'නැත, නැවත සකසන්න' }}
                                     </button>
                                     <button type="button" @click="confirmAndSubmit()" class="btn-gold !text-xs !py-2">
-                                        {{ $isEn ? 'Yes, Confirm Bid' : 'ඔව්, තහවුරු කරන්න' }}
+                                        {{ $isEn ? 'Yes, Confirm Offer' : 'ඔව්, තහවුරු කරන්න' }}
                                     </button>
                                 </div>
                             </div>
@@ -654,7 +654,7 @@
                         <span class="inline-block rounded-full bg-gold-500/20 px-3 py-1 text-[11px] font-bold text-gold-400 border border-gold-500/30">👨‍🌾 Farmer Owner View</span>
                         <h2 class="mt-3 font-display text-xl font-extrabold text-white">{{ $isEn ? 'You own this listing' : 'මෙය ඔබේ අස්වනු දැන්වීමයි' }}</h2>
                         <p class="mt-2 text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
-                            {{ $isEn ? 'All unmasked bids and buyer phone numbers appear in the leaderboard below. Open your Farmer Desk for boosts and full controls.' : 'සියලුම සැබෑ ලංසු මිල ගණන් පහත වගුවේ දිස්වේ. වැඩි විස්තර සඳහා ගොවි පුවරුව වෙත යන්න.' }}
+                            {{ $isEn ? 'All unmasked offers and buyer phone numbers appear in the leaderboard below. Open your Farmer Desk for boosts and full controls.' : 'සියලුම සැබෑ මිල යෝජනා පහත වගුවේ දිස්වේ. වැඩි විස්තර සඳහා ගොවි පුවරුව වෙත යන්න.' }}
                         </p>
                         @if($listing->isOpen() && !empty($bumpState))
                             <x-listing-bump-panel :listing="$listing" :bump-state="$bumpState" />
@@ -667,18 +667,18 @@
                 @if($myBid && $myRank > 1)
                     <div class="rounded-2xl border border-amber-400/50 bg-amber-50 dark:bg-amber-950/40 p-4 text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-200 shadow space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span>⚡ {{ $isEn ? "Rank #{$myRank} of {$boardCount} active bids" : "සක්‍රිය ලංසු {$boardCount} න් #{$myRank} වන ස්ථානයේ" }}</span>
-                            <a href="{{ route('bids.my') }}" class="text-xs font-bold underline shrink-0">{{ $isEn ? 'My Bids →' : 'මගේ ලංසු →' }}</a>
+                            <span>⚡ {{ $isEn ? "Rank #{$myRank} of {$boardCount} active offers" : "සක්‍රිය මිල යෝජනා {$boardCount} න් #{$myRank} වන ස්ථානයේ" }}</span>
+                            <a href="{{ route('bids.my') }}" class="text-xs font-bold underline shrink-0">{{ $isEn ? 'My Offers →' : 'මගේ මිල යෝජනා →' }}</a>
                         </div>
                         <p class="text-xs font-normal">
-                            {{ $isEn ? 'Increase your price above to climb to #1 — competitor prices remain masked.' : 'ඔබට ඉදිරියෙන් ලංසු ' . ($myRank - 1) . 'ක් ඇත. #1 ස්ථානයට පැමිණීමට ලංසුව වැඩි කරන්න.' }}
+                            {{ $isEn ? 'Increase your price above to climb to #1 — competitor prices remain masked.' : 'ඔබට ඉදිරියෙන් මිල යෝජනා ' . ($myRank - 1) . 'ක් ඇත. #1 ස්ථානයට පැමිණීමට ඔබේ මිල වැඩි කරන්න.' }}
                         </p>
                     </div>
                 @elseif($myBid && $myRank === 1)
                     <div class="rounded-2xl border border-emerald-500/50 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-xs sm:text-sm font-semibold text-emerald-900 dark:text-emerald-200 shadow space-y-1">
                         <div class="flex items-center justify-between gap-2">
-                            <span>🏆 {{ $isEn ? "You are #1 of {$boardCount}!" : "ලංසු {$boardCount} න් ඔබ #1 මුල් ස්ථානයේ!" }}</span>
-                            <a href="{{ route('bids.my') }}" class="text-xs font-bold underline shrink-0">{{ $isEn ? 'My Bids →' : 'මගේ ලංසු →' }}</a>
+                            <span>🏆 {{ $isEn ? "You are #1 of {$boardCount}!" : "මිල යෝජනා {$boardCount} න් ඔබ #1 මුල් ස්ථානයේ!" }}</span>
+                            <a href="{{ route('bids.my') }}" class="text-xs font-bold underline shrink-0">{{ $isEn ? 'My Offers →' : 'මගේ මිල යෝජනා →' }}</a>
                         </div>
                         <p class="text-xs font-normal">
                             {{ $isEn ? 'Waiting for the farmer to accept your leading offer.' : 'ගොවියාගේ අනුමැතිය අපේක්ෂාවෙන් පවතී.' }}
@@ -696,11 +696,11 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                     <h2 class="font-display text-2xl font-extrabold text-gray-900 dark:text-white">
-                        {{ $isEn ? 'Live Ranked Leaderboard' : ($isTa ? 'நேரடி ஏல தரவரிசை' : 'සජීවී ශ්‍රේණිගත ලංසු පුවරුව') }}
+                        {{ $isEn ? 'Live Ranked Offers' : ($isTa ? 'நேரடி விலை தரவரிசை' : 'සජීවී ශ්‍රේණිගත මිල යෝජනා පුවරුව') }}
                     </h2>
                     <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                         {{ $isVehicle
-                            ? ($isEn ? 'Ordered by offer amount. Competitor prices stay strictly masked 🔒' : 'ලංසු මුදල අනුව ශ්‍රේණිගත කෙරේ.')
+                            ? ($isEn ? 'Ordered by offer amount. Competitor prices stay strictly masked 🔒' : 'මිල යෝජනාව අනුව ශ්‍රේණිගත කෙරේ.')
                             : ($isEn ? 'Ordered by price/kg, then quantity. Competitor prices stay strictly masked 🔒' : 'මිල සහ ප්‍රමාණය අනුව ශ්‍රේණිගත කෙරේ. අනෙකුත් මිල ගණන් රහසිගතයි 🔒') }}
                     </p>
                 </div>
@@ -758,7 +758,7 @@
                         @empty
                             <tr>
                                 <td colspan="{{ $isOwner ? 6 : 4 }}" class="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
-                                    {{ $isEn ? 'No bids placed yet — be the first to place a bid!' : 'තවමත් ලංසු කිසිවක් නොමැත — පළමු ලංසුව ඔබ තබන්න!' }}
+                                    {{ $isEn ? 'No offers submitted yet — be the first to submit your price!' : 'තවමත් මිල යෝජනා කිසිවක් නොමැත — පළමු මිල යෝජනාව ඔබ යොමු කරන්න!' }}
                                 </td>
                             </tr>
                         @endforelse

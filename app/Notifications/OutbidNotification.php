@@ -32,8 +32,8 @@ class OutbidNotification extends Notification
     {
         return [
             'type' => 'outbid',
-            'title' => 'ඔබගේ ලංසුව #1 ස්ථානයෙන් පහළට ගොස් ඇත!',
-            'message' => "{$this->listing->crop_name} සඳහා වූ ඔබේ ලංසුව #{$this->newRank} ස්ථානයට පත්ව ඇත. නැවත ලංසු තබා #1 ස්ථානය ලබාගන්න.",
+            'title' => 'ඔබගේ මිල යෝජනාව #1 ස්ථානයෙන් පහළට ගොස් ඇත!',
+            'message' => "{$this->listing->crop_name} සඳහා වූ ඔබේ මිල යෝජනාව #{$this->newRank} ස්ථානයට පත්ව ඇත. ඔබේ මිල වැඩි කර #1 ස්ථානය ලබාගන්න.",
             'listing_id' => $this->listing->id,
             'listing_title' => $this->listing->crop_name,
             'new_rank' => $this->newRank,

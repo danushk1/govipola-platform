@@ -147,7 +147,7 @@
             {{ __('auth.register_title') }}
         </h1>
         <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-            {{ $isEn ? "Join Sri Lanka's trusted agricultural semi-blind bidding marketplace" : 'ශ්‍රී ලංකාවේ ප්‍රමුඛතම විශ්වාසනීය කෘෂිකාර්මික ලංසු වෙළඳපොළට එක්වන්න' }}
+            {{ $isEn ? "Join Sri Lanka's trusted agricultural price offer marketplace" : 'ශ්‍රී ලංකාවේ ප්‍රමුඛතම විශ්වාසනීය කෘෂිකාර්මික මිල යෝජනා වෙළඳපොළට එක්වන්න' }}
         </p>
     </div>
 

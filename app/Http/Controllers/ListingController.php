@@ -165,7 +165,7 @@ class ListingController extends Controller
                 $request->userAgent()
             );
 
-            return back()->with('success', 'දැන්වීම සාර්ථකව අවසන් කරන ලදී. පරාජිත ලංසුකරුවන්ට ජයග්‍රාහී මිල හෙළිදරව් නොකර රහස්‍යව දැනුම්දෙන ලදී.');
+            return back()->with('success', 'දැන්වීම සාර්ථකව අවසන් කරන ලදී. අනෙකුත් ගැනුම්කරුවන්ට අනුමත මිල හෙළිදරව් නොකර රහස්‍යව දැනුම්දෙන ලදී.');
         } catch (\Throwable $e) {
             return back()->with('error', $e->getMessage());
         }

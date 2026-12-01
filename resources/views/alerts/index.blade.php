@@ -105,7 +105,7 @@
                                 <div class="flex items-center gap-2">
                                     <a href="{{ route('marketplace.index', ['crop' => $alert->localizedCropName('en')]) }}"
                                         class="text-xs text-primary-700 dark:text-gold-400 hover:underline font-medium px-2 py-1">
-                                        {{ $isEn ? 'Browse Harvests' : 'දැන් ඇති ලංසු බලන්න' }}
+                                        {{ $isEn ? 'Browse Harvests' : 'දැන් ඇති අස්වනු බලන්න' }}
                                     </a>
                                     <form method="POST" action="{{ route('alerts.destroy', $alert->id) }}"
                                         @submit="if (!confirm('{{ $isEn ? 'Remove this alert?' : 'මෙම ඇඟවීම ඉවත් කිරීමට ඔබට සහතිකද?' }}')) $event.preventDefault()">

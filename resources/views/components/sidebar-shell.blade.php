@@ -18,19 +18,19 @@
         $navItems = [
             ['route' => 'farmer.dashboard', 'active' => 'farmer.dashboard', 'icon' => '🌾', 'label' => $isEn ? 'Farmer Desk' : ($isTa ? 'விவசாயி பலகை' : 'ගොවි පුවරුව')],
             ['route' => 'listings.create', 'active' => 'listings.create', 'icon' => '➕', 'label' => $isEn ? 'Post Harvest' : ($isTa ? 'அறுவடையை இடுக' : 'නව අස්වැන්නක්')],
-            ['route' => 'bids.my', 'active' => 'bids.my', 'icon' => '🤝', 'label' => $isEn ? 'Incoming Bids' : ($isTa ? 'வந்த ஏலங்கள்' : 'ලැබුණු ලංසු')],
+            ['route' => 'bids.my', 'active' => 'bids.my', 'icon' => '🤝', 'label' => $isEn ? 'Incoming Offers' : ($isTa ? 'வந்த விலை முன்மொழிவுகள்' : 'ලැබුණු මිල යෝජනා')],
             ['route' => 'farmer.sales-notebook', 'active' => 'farmer.sales-notebook*', 'icon' => '📒', 'label' => $isEn ? 'Sales Notebook' : ($isTa ? 'விற்பனை ஏடு' : 'විකුණුම් පොත')],
             ['route' => 'farmer.gate-qr', 'active' => 'farmer.gate-qr', 'icon' => '📱', 'label' => $isEn ? 'Gate QR Board' : ($isTa ? 'QR பலகை' : 'ගේට්ටු QR පුවරුව')],
-            ['route' => 'points.index', 'active' => 'points.*', 'icon' => '🪙', 'label' => $isEn ? 'Points & Wallet' : ($isTa ? 'புள்ளிகள்' : 'ලකුණු සහ ගෙවීම්')],
+            ['route' => 'points.index', 'active' => 'points.*', 'icon' => '🪙', 'label' => $isEn ? 'Points / Service Credits' : ($isTa ? 'புள்ளிகள்' : 'ලකුණු සහ ගෙවීම්')],
             ['route' => 'notifications.index', 'active' => 'notifications.*', 'icon' => '🔔', 'label' => $isEn ? 'Notifications' : ($isTa ? 'அறிவிப்புகள்' : 'දැනුම්දීම්'), 'badge' => $unreadCount],
         ];
     } else {
         $navItems = [
-            ['route' => 'bids.my', 'active' => 'bids.my', 'icon' => '🤝', 'label' => $isEn ? 'My Bids' : ($isTa ? 'எனது ஏலங்கள்' : 'මගේ ලංසු')],
+            ['route' => 'bids.my', 'active' => 'bids.my', 'icon' => '🤝', 'label' => $isEn ? 'My Offers' : ($isTa ? 'எனது விலை முன்மொழிவுகள்' : 'මගේ මිල යෝජනා')],
             ['route' => 'marketplace.index', 'active' => 'marketplace.index', 'icon' => '🛒', 'label' => $isEn ? 'Browse Crops' : ($isTa ? 'சந்தை' : 'අස්වනු වෙළඳපොළ')],
             ['route' => 'wanted.index', 'active' => 'wanted.*', 'icon' => '📋', 'label' => $isEn ? 'Wanted Board' : ($isTa ? 'தேவை பலகை' : 'තොග ඉල්ලීම්')],
             ['route' => 'alerts.index', 'active' => 'alerts.*', 'icon' => '⏰', 'label' => $isEn ? 'Saved Alerts' : ($isTa ? 'எச்சரிக்கைகள்' : 'මිල ඇඟවීම්')],
-            ['route' => 'points.index', 'active' => 'points.*', 'icon' => '🪙', 'label' => $isEn ? 'Points & Wallet' : ($isTa ? 'புள்ளிகள்' : 'ලකුණු සහ ගෙවීම්')],
+            ['route' => 'points.index', 'active' => 'points.*', 'icon' => '🪙', 'label' => $isEn ? 'Points / Service Credits' : ($isTa ? 'புள்ளிகள்' : 'ලකුණු සහ ගෙවීම්')],
             ['route' => 'market-prices.index', 'active' => 'market-prices.*', 'icon' => '📊', 'label' => $isEn ? 'Market Prices' : ($isTa ? 'சந்தை விலைகள்' : 'වෙළඳපොළ මිල')],
             ['route' => 'notifications.index', 'active' => 'notifications.*', 'icon' => '🔔', 'label' => $isEn ? 'Notifications' : ($isTa ? 'அறிவிப்புகள்' : 'දැනුම්දීම්'), 'badge' => $unreadCount],
         ];

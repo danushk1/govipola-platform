@@ -101,7 +101,7 @@
                     </span>
                     <div>
                         <div class="text-sm font-extrabold text-soil-900 dark:text-white">{{ __('home.produce_label') }}</div>
-                        <div class="text-xs text-soil-600 dark:text-mist-300 mt-0.5">{{ $isEn ? 'Vegetables, fruits, paddy & harvests (per kg bidding)' : 'එළවළු, පළතුරු, වී සහ අස්වනු (කිලෝ මිල)' }}</div>
+                        <div class="text-xs text-soil-600 dark:text-mist-300 mt-0.5">{{ $isEn ? 'Vegetables, fruits, paddy & harvests (per kg offers)' : 'එළවළු, පළතුරු, වී සහ අස්වනු (කිලෝ මිල)' }}</div>
                     </div>
                 </button>
 
@@ -278,7 +278,7 @@
                         <div>
                             <span class="block text-sm font-bold text-soil-900 dark:text-white">{{ $isEn ? 'Full Lot Only' : 'සම්පූර්ණ තොගය පමණි (Full Lot Only)' }}</span>
                             <span class="mt-1 block text-xs text-soil-600 dark:text-mist-300">
-                                {{ $isEn ? 'Buyers must bid for the entire harvest quantity at once.' : 'ගැණුම්කරුවන් මුළු අස්වැන්නම එකවර මිලදී ගැනීමට ලංසු තැබිය යුතුය.' }}
+                                {{ $isEn ? 'Buyers must submit an offer for the entire harvest quantity at once.' : 'ගැණුම්කරුවන් මුළු අස්වැන්නම එකවර මිලදී ගැනීමට මිල යෝජනා යොමු කළ යුතුය.' }}
                             </span>
                         </div>
                     </label>
@@ -287,9 +287,9 @@
                            :class="mode === 'partial_allowed' ? 'border-harvest-500 bg-harvest-50/60 dark:bg-harvest-950/40' : 'border-soil-200 bg-white dark:border-soil-700 dark:bg-soil-900'">
                         <input type="radio" name="selling_mode" value="partial_allowed" x-model="mode" @change="onModeChange()" :disabled="!isProduce" class="mt-1 text-harvest-600 focus:ring-harvest-500">
                         <div>
-                            <span class="block text-sm font-bold text-soil-900 dark:text-white">{{ $isEn ? 'Partial Quantities OK' : 'කොටස් වශයෙන් ලංසු (Partial Quantities OK)' }}</span>
+                            <span class="block text-sm font-bold text-soil-900 dark:text-white">{{ $isEn ? 'Partial Quantities OK' : 'කොටස් වශයෙන් මිල යෝජනා (Partial Quantities OK)' }}</span>
                             <span class="mt-1 block text-xs text-soil-600 dark:text-mist-300">
-                                {{ $isEn ? 'Buyers can bid on partial quantities above your minimum order limit.' : 'අවම ඇණවුම් සීමාවට යටත්ව ගැණුම්කරුවන්ට තමන්ට අවශ්‍ය ප්‍රමාණයන් සඳහා වෙන වෙනම ලංසු තැබිය හැක.' }}
+                                {{ $isEn ? 'Buyers can submit offers on partial quantities above your minimum order limit.' : 'අවම ඇණවුම් සීමාවට යටත්ව ගැණුම්කරුවන්ට තමන්ට අවශ්‍ය ප්‍රමාණයන් සඳහා වෙන වෙනම මිල යෝජනා යොමු කළ හැක.' }}
                             </span>
                         </div>
                     </label>
@@ -368,7 +368,7 @@
 
         <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-soil-700 dark:text-mist-200 mb-1">
-                {{ $isEn ? 'Bidding Closes At (Optional)' : 'ලංසු තැබීමේ අවසන් දිනය සහ වේලාව (Optional)' }}
+                {{ $isEn ? 'Offers Close At (Optional)' : 'මිල යෝජනා අවසන් දිනය සහ වේලාව (Optional)' }}
             </label>
             <input type="datetime-local" name="ends_at" value="{{ old('ends_at') }}" class="input-field">
             <p class="mt-1 text-[11px] text-soil-500 dark:text-mist-400">

@@ -16,7 +16,7 @@
                 {{ $isEn ? 'Your Notifications' : 'ඔබගේ දැනුම්දීම් (Notifications)' }}
             </h1>
             <p class="mt-1 text-xs sm:text-sm text-soil-600 dark:text-mist-300">
-                {{ $isEn ? 'Bid rank updates, accepted deals, and important alerts.' : 'ලංසු තත්ත්ව යාවත්කාලීන කිරීම්, පිළිගත් ගනුදෙනු සහ වැදගත් නිවේදන.' }}
+                {{ $isEn ? 'Offer rank updates, accepted deals, and important alerts.' : 'මිල යෝජනා තත්ත්ව යාවත්කාලීන කිරීම්, පිළිගත් ගනුදෙනු සහ වැදගත් නිවේදන.' }}
             </p>
         </div>
         <span class="text-xs font-bold text-soil-500 dark:text-mist-400">
@@ -37,11 +37,11 @@
                         <div class="flex items-center gap-2">
                             @if($type === 'bid_accepted')
                                 <span class="rounded bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                                    🎉 {{ $isEn ? 'Won Bid' : 'ජයග්‍රාහී ලංසුව (Won Bid)' }}
+                                    🎉 {{ $isEn ? 'Accepted Offer' : 'අනුමත මිල යෝජනාව (Accepted)' }}
                                 </span>
                             @elseif($type === 'outbid')
                                 <span class="rounded bg-amber-100 dark:bg-amber-950/60 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                                    ⚡ {{ $isEn ? 'Outbid' : 'ලංසුව පහළට ගොස් ඇත (Outbid)' }}
+                                    ⚡ {{ $isEn ? 'Higher Offer Received' : 'වඩා ඉහළ මිල යෝජනාවක් ලැබී ඇත' }}
                                 </span>
                             @elseif($type === 'listing_sold_higher')
                                 <span class="rounded bg-soil-100 dark:bg-soil-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-soil-700 dark:text-mist-300">
@@ -103,7 +103,7 @@
                     🔔
                 </div>
                 <h3 class="mt-3 font-display text-base font-bold text-soil-900 dark:text-white">{{ $isEn ? 'No notifications yet' : 'නව දැනුම්දීම් කිසිවක් නැත' }}</h3>
-                <p class="mt-1 text-xs text-soil-600 dark:text-mist-400">{{ $isEn ? 'Updates will appear here when you place bids or matching harvests are posted.' : 'ඔබ ලංසු තැබූ විට හෝ නව අස්වනු පළවූ විට මෙතැනින් පණිවිඩ ලැබෙනු ඇත.' }}</p>
+                <p class="mt-1 text-xs text-soil-600 dark:text-mist-400">{{ $isEn ? 'Updates will appear here when you submit offers or matching harvests are posted.' : 'ඔබ මිල යෝජනා යොමු කළ විට හෝ නව අස්වනු පළවූ විට මෙතැනින් පණිවිඩ ලැබෙනු ඇත.' }}</p>
             </div>
         @endforelse
     </div>

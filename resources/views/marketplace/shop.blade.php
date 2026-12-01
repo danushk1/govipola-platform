@@ -73,7 +73,7 @@
 
                 <div class="grid grid-cols-2 gap-2 pt-1">
                     @php
-                        $waText = ($isEn ? "Govipola Farm Shop: Browse fresh harvests and place bids from {$farmer->name}: " : "Govipola ගොවිපල සාප්පුව: {$farmer->name} ගේ නැවුම් අස්වනු නැරඹීමට සහ ලංසු තැබීමට පිවිසෙන්න: ") . url('/shop/' . $farmer->shop_slug);
+                        $waText = ($isEn ? "Govipola Farm Shop: Browse fresh harvests and submit offers to {$farmer->name}: " : "Govipola ගොවිපල සාප්පුව: {$farmer->name} ගේ නැවුම් අස්වනු නැරඹීමට සහ ඔබේ මිල යොමු කිරීමට පිවිසෙන්න: ") . url('/shop/' . $farmer->shop_slug);
                     @endphp
                     <a href="https://api.whatsapp.com/send?text={{ rawurlencode($waText) }}" target="_blank" rel="noopener"
                        class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs py-2 px-3 transition shadow-sm">
@@ -96,7 +96,7 @@
              @click.away="qrModal = false">
             <h3 class="text-lg font-bold">{{ $isEn ? 'Farm Shop Display QR Code' : 'ගොවිපල ප්‍රදර්ශන QR කේතය' }}</h3>
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                {{ $isEn ? 'Display at your farm gate or on harvest crates so buyers can scan and bid directly.' : 'ගොවිපල අසල හෝ එළවළු පෙට්ටි මත ප්‍රදර්ශනය කර ගැනුම්කරුවන්ට සෘජුවම ලංසු තැබීමට ඉඩදෙන්න.' }}
+                {{ $isEn ? 'Display at your farm gate or on harvest crates so buyers can scan and submit offers directly.' : 'ගොවිපල අසල හෝ එළවළු පෙට්ටි මත ප්‍රදර්ශනය කර ගැනුම්කරුවන්ට සෘජුවම මිල යෝජනා යොමු කිරීමට ඉඩදෙන්න.' }}
             </p>
 
             <div class="my-5 flex items-center justify-center p-4 bg-gray-50 dark:bg-white rounded-2xl border border-gray-100 shadow-inner">
@@ -132,7 +132,7 @@
         <div class="flex items-center justify-between mb-6">
             <div>
                 <h2 class="font-display text-2xl font-bold text-soil-900 dark:text-white">{{ $isEn ? 'Open Harvests' : 'සක්‍රිය අස්වනු (Open Listings)' }}</h2>
-                <p class="text-sm text-soil-600 dark:text-mist-300">{{ $isEn ? 'Fresh harvests currently open for semi-blind bidding' : 'දැනට ලංසු තැබිය හැකි නැවුම් අස්වනු' }}</p>
+                <p class="text-sm text-soil-600 dark:text-mist-300">{{ $isEn ? 'Fresh harvests currently open for price offers' : 'දැනට මිල යෝජනා යොමු කළ හැකි නැවුම් අස්වනු' }}</p>
             </div>
             <span class="rounded-full bg-harvest-100 dark:bg-harvest-950/60 px-3 py-1 text-xs font-bold text-harvest-800 dark:text-harvest-300">
                 {{ $openListings->count() }} {{ $isEn ? 'Active' : 'ක් සක්‍රියයි' }}

@@ -20,17 +20,17 @@
                 </span>
             </div>
             <h1 class="mt-2 font-display text-xl sm:text-3xl font-extrabold text-soil-900 dark:text-white">
-                {{ $isEn ? 'Harvests & Incoming Bids' : 'අස්වනු සහ ලංසු කළමනාකරණය' }}
+                {{ $isEn ? 'Harvests & Incoming Offers' : 'අස්වනු සහ මිල යෝජනා කළමනාකරණය' }}
             </h1>
             <p class="hidden sm:block mt-1 text-sm text-soil-600 dark:text-mist-300">
                 {{ $isEn
-                    ? 'Review bid counts, top offer prices, buyer phone numbers, and approve winning deals easily.'
-                    : 'ලැබී ඇති ලංසු ගණන, ඉහළම මිල, ගැණුම්කරුවන්ගේ දුරකථන අංක සහ ලංසු අනුමත කිරීම පහසුවෙන් මෙතැනින් සිදුකරන්න.' }}
+                    ? 'Review offer counts, top offer prices, buyer phone numbers, and approve deals easily.'
+                    : 'ලැබී ඇති මිල යෝජනා ගණන, ඉහළම මිල, ගැණුම්කරුවන්ගේ දුරකථන අංක සහ මිල යෝජනා අනුමත කිරීම පහසුවෙන් මෙතැනින් සිදුකරන්න.' }}
             </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
             <a href="{{ route('bids.my', ['tab' => 'received']) }}" class="btn-secondary !text-xs !py-2 !px-3 !min-h-[38px] font-bold">
-                📊 {{ $isEn ? 'All Bids' : 'සියලු ලංසු' }}
+                📊 {{ $isEn ? 'All Offers' : 'සියලු මිල යෝජනා' }}
             </a>
             <a href="{{ route('points.index') }}" class="btn-secondary !text-xs !py-2 !px-3 !min-h-[38px] font-bold">
                 🪙 {{ $pointsBalance }}
@@ -44,12 +44,12 @@
     {{-- Quick Incoming Bids KPI Strip --}}
     <div class="mt-4 sm:mt-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         <div class="rounded-2xl bg-gradient-to-br from-emerald-50 to-green-100/70 dark:from-emerald-950/50 dark:to-emerald-900/30 p-3 sm:p-4 border border-emerald-300 dark:border-emerald-700 shadow-sm">
-            <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">📩 {{ $isEn ? 'Active Bids' : 'සක්‍රිය ලංසු' }}</p>
+            <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">📩 {{ $isEn ? 'Active Offers' : 'සක්‍රිය මිල යෝජනා' }}</p>
             <p class="mt-0.5 sm:mt-1 font-display text-xl sm:text-3xl font-black text-emerald-700 dark:text-emerald-400">{{ $totalIncomingActiveBids }}</p>
             <p class="hidden sm:block text-[11px] text-emerald-800/80 dark:text-emerald-300/80">{{ $isEn ? 'Ready for review' : 'අනුමැතිය සඳහා සූදානම්' }}</p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-soil-900/90 p-3 sm:p-4 border border-amber-300 dark:border-amber-700/70 shadow-sm">
-            <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">🔔 {{ $isEn ? 'With Bids' : 'ලංසු ඇති' }}</p>
+            <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">🔔 {{ $isEn ? 'With Offers' : 'මිල යෝජනා ඇති' }}</p>
             <p class="mt-0.5 sm:mt-1 font-display text-xl sm:text-3xl font-black text-amber-600 dark:text-gold-400">{{ $listingsWithActiveBidsCount }}</p>
             <p class="hidden sm:block text-[11px] text-soil-500 dark:text-mist-400">{{ $isEn ? 'Waiting action' : 'පරීක්ෂා කිරීමට' }}</p>
         </div>
@@ -139,7 +139,7 @@
                 <button type="button" @click="listingFilter = 'has_bids'"
                         :class="listingFilter === 'has_bids' ? 'bg-emerald-700 text-white' : 'bg-white dark:bg-soil-900 text-soil-700 dark:text-mist-300 border border-soil-200 dark:border-soil-700'"
                         class="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold transition cursor-pointer">
-                    📩 {{ $isEn ? 'With Bids' : 'ලංසු ඇති' }} ({{ $listingsWithActiveBidsCount }})
+                    📩 {{ $isEn ? 'With Offers' : 'මිල යෝජනා ඇති' }} ({{ $listingsWithActiveBidsCount }})
                 </button>
                 <button type="button" @click="listingFilter = 'open'"
                         :class="listingFilter === 'open' ? 'bg-soil-900 text-white dark:bg-harvest-600' : 'bg-white dark:bg-soil-900 text-soil-700 dark:text-mist-300 border border-soil-200 dark:border-soil-700'"
@@ -202,7 +202,7 @@
                             </h3>
                             <p class="mt-1 text-xs text-soil-600 dark:text-mist-300">
                                 {{ $isEn ? 'Available:' : 'ඉතිරි ප්‍රමාණය:' }} <strong class="text-soil-900 dark:text-white">{{ number_format((float)$listing->available_quantity_kg, 0) }} kg</strong> / {{ $isEn ? 'Total:' : 'මුළු තොගය:' }} {{ number_format((float)$listing->total_quantity_kg, 0) }} kg ·
-                                {{ $listing->isFullOnly() ? ($isEn ? 'Full lot only' : 'සම්පූර්ණ තොගය පමණි') : ($isEn ? 'Partial bids allowed' : 'කොටස් වශයෙන් ලංසු තැබිය හැක') }}
+                                {{ $listing->isFullOnly() ? ($isEn ? 'Full lot only' : 'සම්පූර්ණ තොගය පමණි') : ($isEn ? 'Partial offers allowed' : 'කොටස් වශයෙන් මිල යෝජනා යොමු කළ හැක') }}
                                 @if($listing->min_order_kg > 0) ({{ $isEn ? 'Min:' : 'අවම:' }} {{ number_format((float)$listing->min_order_kg, 0) }} kg) @endif
                             </p>
                         </div>
@@ -231,7 +231,7 @@
                                         </button>
                                     </form>
                                 @endif
-                                <form method="POST" action="{{ route('listings.close', $listing) }}" @submit="if (!confirm('{{ $isEn ? 'Close this listing? Remaining active bids will be marked lost and winning price stays private.' : 'මෙම දැන්වීම අවසන් කිරීමට ඔබට විශ්වාසද? ඉතිරි සියලු සක්‍රිය ලංසු පරාජිත තත්ත්වයට පත්වන අතර ජයග්‍රාහී මිල කිසිවෙකුට හෙළි නොවේ.' }}')) $event.preventDefault()">
+                                <form method="POST" action="{{ route('listings.close', $listing) }}" @submit="if (!confirm('{{ $isEn ? 'Close this listing? Remaining active offers will be closed and accepted price stays private.' : 'මෙම දැන්වීම අවසන් කිරීමට ඔබට විශ්වාසද? ඉතිරි සියලු සක්‍රිය මිල යෝජනා අවසන් වන අතර අනුමත මිල කිසිවෙකුට හෙළි නොවේ.' }}')) $event.preventDefault()">
                                     @csrf
                                     <button type="submit" class="rounded-xl border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100 dark:border-red-800 dark:bg-red-950/40 dark:text-red-400 cursor-pointer">
                                         {{ $isEn ? 'Close Listing' : 'දැන්වීම අවසන් කරන්න' }}
@@ -251,7 +251,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div class="flex flex-wrap items-center gap-2">
                             <h4 class="font-display text-sm font-bold uppercase tracking-wider text-soil-800 dark:text-mist-200">
-                                {{ $isEn ? 'Unmasked Bids Leaderboard' : 'ගැණුම්කරුවන්ගේ සත්‍ය ලංසු (Unmasked Bids Leaderboard)' }}
+                                {{ $isEn ? 'Unmasked Offers Leaderboard' : 'ගැණුම්කරුවන්ගේ සත්‍ය මිල යෝජනා (Unmasked Offers)' }}
                             </h4>
                             <span class="rounded bg-harvest-100 dark:bg-harvest-950/60 px-2 py-0.5 text-[10px] font-bold text-harvest-800 dark:text-harvest-300">
                                 {{ $isEn ? 'Visible to you only' : 'රහස්‍ය තොරතුරු ඔබ වෙනුවෙන් පමණි' }}
@@ -259,11 +259,11 @@
                         </div>
                         @if($activeBidsCount > 0)
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-gold-400 border border-amber-300 dark:border-amber-700 px-3 py-0.5 text-xs font-extrabold">
-                                📩 {{ $isEn ? "{$activeBidsCount} Active Bid(s)" : "සක්‍රිය ලංසු {$activeBidsCount} ක් ලැබී ඇත" }} @if($topBidPrice) · #1: {{ $currency }} {{ number_format((float)$topBidPrice, 2) }}/kg @endif
+                                📩 {{ $isEn ? "{$activeBidsCount} Active Offer(s)" : "සක්‍රිය මිල යෝජනා {$activeBidsCount} ක් ලැබී ඇත" }} @if($topBidPrice) · #1: {{ $currency }} {{ number_format((float)$topBidPrice, 2) }}/kg @endif
                             </span>
                         @else
                             <span class="text-xs text-soil-500 dark:text-mist-400">
-                                {{ $isEn ? '0 bids' : '0 ලංසු' }}
+                                {{ $isEn ? '0 offers' : '0 මිල යෝජනා' }}
                             </span>
                         @endif
                     </div>
@@ -294,7 +294,7 @@
                                 </div>
                                 <div class="flex items-center gap-2 pt-1">
                                     @if($row['can_accept'] && $listing->isOpen())
-                                        <form method="POST" action="{{ route('bids.accept', [$listing, $row['bid_id']]) }}" class="flex-1" @submit="if (!confirm('{{ $isEn ? 'Accept this bid and allocate ' . number_format($row['requested_quantity_kg'], 0) . ' kg?' : 'මෙම ලංසුව පිළිගැනීමට ඔබට විශ්වාසද?' }}')) $event.preventDefault()">
+                                        <form method="POST" action="{{ route('bids.accept', [$listing, $row['bid_id']]) }}" class="flex-1" @submit="if (!confirm('{{ $isEn ? 'Accept this offer and allocate ' . number_format($row['requested_quantity_kg'], 0) . ' kg?' : 'මෙම මිල යෝජනාව පිළිගැනීමට ඔබට විශ්වාසද?' }}')) $event.preventDefault()">
                                             @csrf
                                             <button type="submit" class="w-full rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700 shadow-sm cursor-pointer">
                                                 ✓ {{ $isEn ? 'Approve' : 'පිළිගන්න (Approve)' }}
@@ -309,7 +309,7 @@
                             </div>
                         @empty
                             <p class="py-4 text-center text-xs text-soil-500 dark:text-mist-400">
-                                {{ $isEn ? 'No bids placed on this harvest yet.' : 'මෙම දැන්වීම සඳහා තවමත් ලංසු තබා නොමැත.' }}
+                                {{ $isEn ? 'No offers submitted on this harvest yet.' : 'මෙම දැන්වීම සඳහා තවමත් මිල යෝජනා ලැබී නොමැත.' }}
                             </p>
                         @endforelse
                     </div>
@@ -361,7 +361,7 @@
                                         <td class="py-3 px-3 text-right">
                                             <div class="flex items-center justify-end gap-2">
                                                 @if($row['can_accept'] && $listing->isOpen())
-                                                    <form method="POST" action="{{ route('bids.accept', [$listing, $row['bid_id']]) }}" @submit="if (!confirm('{{ $isEn ? 'Accept this bid and allocate ' . number_format($row['requested_quantity_kg'], 0) . ' kg?' : 'මෙම ලංසුව පිළිගැනීමට ඔබට විශ්වාසද?' }}')) $event.preventDefault()">
+                                                    <form method="POST" action="{{ route('bids.accept', [$listing, $row['bid_id']]) }}" @submit="if (!confirm('{{ $isEn ? 'Accept this offer and allocate ' . number_format($row['requested_quantity_kg'], 0) . ' kg?' : 'මෙම මිල යෝජනාව පිළිගැනීමට ඔබට විශ්වාසද?' }}')) $event.preventDefault()">
                                                         @csrf
                                                         <button type="submit" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 shadow-sm cursor-pointer">
                                                             ✓ {{ $isEn ? 'Approve' : 'පිළිගන්න (Approve)' }}
@@ -378,7 +378,7 @@
                                 @empty
                                     <tr>
                                         <td colspan="8" class="py-6 text-center text-xs text-soil-500 dark:text-mist-400">
-                                            {{ $isEn ? 'No bids placed on this harvest yet.' : 'මෙම දැන්වීම සඳහා තවමත් ලංසු තබා නොමැත.' }}
+                                            {{ $isEn ? 'No offers submitted on this harvest yet.' : 'මෙම දැන්වීම සඳහා තවමත් මිල යෝජනා ලැබී නොමැත.' }}
                                         </td>
                                     </tr>
                                 @endforelse
@@ -421,7 +421,7 @@
                     @if($pastBids->isNotEmpty())
                         <div x-data="{ openHistory: false }" class="mt-4 pt-3 border-t border-soil-100 dark:border-soil-800">
                             <button type="button" @click="openHistory = !openHistory" class="text-xs font-bold text-soil-600 dark:text-mist-300 hover:text-soil-900 dark:hover:text-white cursor-pointer">
-                                <span x-text="openHistory ? '▾' : '▸'">▸</span> {{ $isEn ? "Past / Closed Bids ({$pastBids->count()})" : "පෙර / ප්‍රතික්ෂේප හෝ අවසන් කළ ලංසු ({$pastBids->count()})" }}
+                                <span x-text="openHistory ? '▾' : '▸'">▸</span> {{ $isEn ? "Past / Closed Offers ({$pastBids->count()})" : "පෙර / ප්‍රතික්ෂේප හෝ අවසන් කළ මිල යෝජනා ({$pastBids->count()})" }}
                             </button>
                             <div x-show="openHistory" x-cloak class="mt-2 space-y-1.5">
                                 @foreach($pastBids as $past)
@@ -444,7 +444,7 @@
                 </div>
                 <h3 class="mt-4 font-display text-lg font-bold text-soil-900 dark:text-white">{{ $isEn ? 'You have not posted any harvests yet' : 'ඔබ තවමත් අස්වනු පළකර නැත' }}</h3>
                 <p class="mt-2 text-sm text-soil-600 dark:text-mist-300">
-                    {{ $isEn ? 'You get 2 free active listings. Post your first harvest to start receiving bids.' : 'ඔබට නොමිලේ දැන්වීම් 2 ක් හිමිවේ. පළමු අස්වනු දැන්වීම පළකර ගැණුම්කරුවන්ගේ ලංසු ලබාගන්න.' }}
+                    {{ $isEn ? 'You get 2 free active listings. Post your first harvest to start receiving price offers.' : 'ඔබට නොමිලේ දැන්වීම් 2 ක් හිමිවේ. පළමු අස්වනු දැන්වීම පළකර ගැණුම්කරුවන්ගේ මිල යෝජනා ලබාගන්න.' }}
                 </p>
                 <div class="mt-6">
                     <a href="{{ route('listings.create') }}" class="btn-primary !text-xs font-bold">
@@ -461,7 +461,7 @@
              @click.away="reportBidId = null">
             <h3 class="font-display text-lg font-bold text-soil-900 dark:text-white">{{ $isEn ? 'Reject & Report Buyer' : 'ගැණුම්කරු ප්‍රතික්ෂේප කිරීම සහ වාර්තා කිරීම' }}</h3>
             <p class="mt-1 text-xs text-soil-600 dark:text-mist-300">
-                {{ $isEn ? 'Log a strike if this buyer is unreachable or submitted a fake bid.' : 'අදාළ ගැණුම්කරු සම්බන්ධ කරගත නොහැකි නම් හෝ ව්‍යාජ ලංසුවක් නම් පැමිණිල්ලක් (Strike) සටහන් කරන්න.' }}
+                {{ $isEn ? 'Log a strike if this buyer is unreachable or submitted a fake offer.' : 'අදාළ ගැණුම්කරු සම්බන්ධ කරගත නොහැකි නම් හෝ ව්‍යාජ මිල යෝජනාවක් නම් පැමිණිල්ලක් (Strike) සටහන් කරන්න.' }}
             </p>
 
             <form method="POST" :action="'/listings/' + reportListingSlug + '/bids/' + reportBidId + '/report'" class="mt-4 space-y-4">
@@ -470,7 +470,7 @@
                     <label class="block text-xs font-semibold text-soil-700 dark:text-mist-300 mb-1">{{ $isEn ? 'Reason' : 'හේතුව (Reason)' }}</label>
                     <select name="reason" class="input-field !text-xs" required>
                         <option value="unreachable">{{ $isEn ? 'Unreachable by phone' : 'දුරකථනයට ප්‍රතිචාර නොදක්වයි (Unreachable)' }}</option>
-                        <option value="fake_bid">{{ $isEn ? 'Fake Bid / Refused purchase' : 'මිලදී ගැනීම ප්‍රතික්ෂේප කරයි / ව්‍යාජ ලංසුවක් (Fake Bid)' }}</option>
+                        <option value="fake_bid">{{ $isEn ? 'Fake Offer / Refused purchase' : 'මිලදී ගැනීම ප්‍රතික්ෂේප කරයි / ව්‍යාජ මිල යෝජනාවක්' }}</option>
                         <option value="price_dispute">{{ $isEn ? 'Price dispute' : 'කතාකරගත් මිලට වඩා අඩු මිලක් ඉල්ලයි (Price dispute)' }}</option>
                         <option value="abusive">{{ $isEn ? 'Abusive behavior' : 'නොමනා හැසිරීම (Abusive behavior)' }}</option>
                         <option value="other">{{ $isEn ? 'Other' : 'වෙනත් කරුණක් (Other)' }}</option>

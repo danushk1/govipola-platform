@@ -38,14 +38,14 @@ class HomePageRedesignTest extends TestCase
         // H1 & Header slogan + Organization schema present without bid leakage
         $response->assertSee('<h1', false);
         $response->assertSee('Your Market. Your Move.');
-        $response->assertSee('Discover opportunities. Bid with confidence. Trade on your terms.');
-        $response->assertSee('Semi-blind bidding · Sri Lanka');
+        $response->assertSee('Discover opportunities. Make offers with confidence. Trade on your terms.');
+        $response->assertSee('Semi-blind price offers · Sri Lanka');
         $response->assertSee('Explore Your Marketplace');
         $response->assertSee('Browse produce');
         $response->assertSee('Browse vehicles');
         $response->assertSee('How Govipola Works');
         $response->assertSee('Discover');
-        $response->assertSee('Place a Bid');
+        $response->assertSee('Submit Your Price');
         $response->assertSee('Complete the Deal');
 
         // Header Categories dropdown items
@@ -80,7 +80,7 @@ class HomePageRedesignTest extends TestCase
         $this->withSession(['locale' => 'en'])
             ->get('/')
             ->assertSee('Your Market. Your Move.')
-            ->assertSee('Discover opportunities. Bid with confidence. Trade on your terms.')
+            ->assertSee('Discover opportunities. Make offers with confidence. Trade on your terms.')
             ->assertSee('Start selling')
             ->assertSee('Start buying')
             ->assertSee('Search anything on Govipola...');
@@ -187,7 +187,7 @@ class HomePageRedesignTest extends TestCase
         $home->assertSee('Latest Produce');
         $home->assertSee('Carrot');
         $home->assertSee('Harvest date');
-        $home->assertSee('Bidding Open');
+        $home->assertSee('Offers Open');
         $home->assertSee('View Harvest');
 
         $home->assertSee('Latest Vehicles');
@@ -239,7 +239,7 @@ class HomePageRedesignTest extends TestCase
 
         // Informational footer routes render 200 OK
         $this->get(route('legal.about'))->assertStatus(200)->assertSee('LankaMarket');
-        $this->get(route('legal.contact'))->assertStatus(200)->assertSee('support@govipola.lk');
+        $this->get(route('legal.contact'))->assertStatus(200)->assertSee('[YOUR_EMAIL]');
         $this->get(route('legal.help'))->assertStatus(200)->assertSee('How LankaMarket Works');
 
         // Sign-up screen asks account type (Seller / Farmer vs Buyer)
@@ -368,8 +368,8 @@ class HomePageRedesignTest extends TestCase
         // Buyer #2 sees Live bids, masked #1, their own #2 You + 94% of asking + specs
         $viewRes = $this->actingAs($buyerSecond)->get(route('listings.show', $vehicle));
         $viewRes->assertStatus(200);
-        $viewRes->assertSee('Live bids');
-        $viewRes->assertSee('Prices of other bidders are hidden.');
+        $viewRes->assertSee('Live offers');
+        $viewRes->assertSee('Prices of other buyers are hidden.');
         $viewRes->assertSee('94% of asking');
         $viewRes->assertSee('Rs. 5,450,000');
         $viewRes->assertDontSee('5,600,000'); // Top competitor bid stays masked!

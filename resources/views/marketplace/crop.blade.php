@@ -8,7 +8,7 @@
 @endphp
 
 @section('title', ($crop->seo_title ?: $cropTitle . ($isEn ? ' Wholesale Harvests' : ' තොග මිල සහ අස්වනු')) . ' — Govipola')
-@section('meta_description', $crop->seo_description ?: ($isEn ? "Buy fresh bulk {$crop->name_en} harvests directly from Sri Lankan farmers via semi-blind bidding on Govipola." : "ශ්‍රී ලංකාවේ නැවුම් {$crop->name_si} ({$crop->name_en}) තොග අස්වනු ගොවිපොළෙන්ම මිලදී ගන්න."))
+@section('meta_description', $crop->seo_description ?: ($isEn ? "Buy fresh bulk {$crop->name_en} harvests directly from Sri Lankan farmers via direct price offers on Govipola." : "ශ්‍රී ලංකාවේ නැවුම් {$crop->name_si} ({$crop->name_en}) තොග අස්වනු ගොවිපොළෙන්ම මිලදී ගන්න."))
 
 @section('content')
 <x-produce-price-strip :prices="$marketPrices ?? collect()" />
@@ -44,7 +44,7 @@
             </h1>
             <p class="mt-3 text-sm sm:text-base text-gray-200 leading-relaxed">
                 {{ $isEn
-                    ? "High-quality bulk {$crop->name_en} harvests directly from trusted Sri Lankan farmers. Bid transparently and deal directly with zero middlemen."
+                    ? "High-quality bulk {$crop->name_en} harvests directly from trusted Sri Lankan farmers. Submit price offers transparently and deal directly with zero middlemen."
                     : "ශ්‍රී ලංකාවේ ප්‍රමුඛතම ගොවිපලවල් වලින් සෘජුවම ලබාගන්නා උසස් තත්ත්වයේ {$crop->name_si} තොග අස්වනු. අතරමැදියන් නොමැතිව ගොවි මහත්වරුන් සමඟ සෘජුවම ගනුදෙනු කරන්න." }}
             </p>
         </div>

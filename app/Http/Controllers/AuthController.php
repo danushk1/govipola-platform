@@ -231,8 +231,8 @@ class AuthController extends Controller
             $newUser->role = $role;
             $newUser->phone_verified_at = now();
 
-            // Grant free trial points to first-time buyer
-            if ($role === User::ROLE_BUYER) {
+            // Grant free trial points to first-time buyer or farmer/seller
+            if (in_array($role, [User::ROLE_BUYER, User::ROLE_FARMER], true)) {
                 $trialPoints = $settings->getFreeTrialPoints();
                 $newUser->points_balance = $trialPoints;
             }
@@ -240,7 +240,7 @@ class AuthController extends Controller
             $newUser->save();
 
             // Record initial trial points ledger transaction
-            if ($role === User::ROLE_BUYER && $newUser->points_balance > 0) {
+            if (in_array($role, [User::ROLE_BUYER, User::ROLE_FARMER], true) && $newUser->points_balance > 0) {
                 PointTransaction::create([
                     'user_id' => $newUser->id,
                     'type' => PointTransaction::TYPE_FREE_TRIAL,
@@ -249,7 +249,7 @@ class AuthController extends Controller
                     'balance_after' => $newUser->points_balance,
                     'reference_type' => 'user_registration',
                     'reference_id' => $newUser->id,
-                    'reason' => 'First-time buyer OTP verified welcome trial points',
+                    'reason' => sprintf('First-time %s OTP verified welcome trial points', $role),
                     'ip' => $ip,
                     'user_agent' => substr($request->userAgent() ?? '', 0, 500),
                     'created_at' => now(),

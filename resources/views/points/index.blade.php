@@ -67,7 +67,7 @@
                 <span class="text-lg text-primary-200 font-bold">{{ __('points.label') }}</span>
             </div>
             <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-primary-200">
-                <span>{{ $isEn ? 'Place / Update Bid:' : 'ලංසුවක් තැබීමට:' }} <strong class="text-white">{{ $bidCost }} {{ __('points.label') }}</strong></span>
+                <span>{{ $isEn ? 'Submit / Update Offer:' : 'මිල යෝජනාවක් යොමු කිරීමට:' }} <strong class="text-white">{{ $bidCost }} {{ __('points.label') }}</strong></span>
                 <span>•</span>
                 <span>{{ $isEn ? 'Extra Listing Slot:' : 'අමතර දැන්වීම් කෝටාවක්:' }} <strong class="text-white">{{ $extraSlotCost }} {{ __('points.label') }}</strong></span>
                 @if($user->isFarmer())

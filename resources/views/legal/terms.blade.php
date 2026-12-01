@@ -20,7 +20,7 @@
             @if($isEn)
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">1. Introduction & Platform Role</h2>
                 <p>
-                    Govipola Bidding Platform is a technology marketplace connecting Sri Lankan farmers and wholesale/retail buyers through fair, transparent semi-blind harvest bidding.
+                    Govipola Marketplace is a technology platform connecting Sri Lankan farmers and wholesale/retail buyers through fair, transparent semi-blind harvest price offers.
                 </p>
 
                 <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-semibold">
@@ -30,13 +30,13 @@
 
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">2. Points System</h2>
                 <p>
-                    {{ __('legal.points_nature') }} Points are prepaid digital service units used strictly for platform actions (placing bids, extra listing slots, and promotional boosts).
+                    {{ __('legal.points_nature') }} Points are prepaid digital service units used strictly for platform actions (submitting price offers, extra listing slots, and promotional boosts).
                 </p>
 
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">3. Farmer & Buyer Responsibilities</h2>
                 <ul class="list-disc pl-5 space-y-1">
                     <li>Farmers must accurately state harvest quantities, quality grades (Grade A/B/C), and descriptions.</li>
-                    <li>Buyers must honor accepted bids and complete genuine purchases. Fake bidding is strictly prohibited.</li>
+                    <li>Buyers must honor accepted offers and complete genuine purchases. Submitting fake offers is strictly prohibited.</li>
                     <li>Farmers may report non-performing or fraudulent buyers; confirmed violations result in permanent account bans.</li>
                 </ul>
 
@@ -47,24 +47,24 @@
             @else
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">1. හඳුන්වාදීම සහ වේදිකාවේ කාර්යභාරය</h2>
                 <p>
-                    ගොවිපොළ (Govipola Bidding Platform) යනු ශ්‍රී ලාංකික ගොවි ජනතාව සහ තොග/සිල්ලර ගැනුම්කරුවන් අතර සාධාරණ, විනිවිදභාවයෙන් යුතු අස්වනු ලංසු තැබීමේ පහසුකම් සපයන තාක්ෂණික වේදිකාවකි (Platform Provider).
+                    ගොවිපොළ (Govipola Marketplace) යනු ශ්‍රී ලාංකික ගොවි ජනතාව සහ තොග/සිල්ලර ගැනුම්කරුවන් අතර සාධාරණ, විනිවිදභාවයෙන් යුතු අස්වනු මිල යෝජනා ඉදිරිපත් කිරීමේ පහසුකම් සපයන තාක්ෂණික වේදිකාවකි (Platform Provider).
                 </p>
 
                 <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-semibold">
                     ⚠️ වැදගත් දැනුම්දීම (Settlement Outside Platform):<br>
-                    {{ __('legal.settlement_notice') }} අස්වනු භාරදීම, ප්‍රවාහනය සහ අස්වැන්නේ නියමිත මිල ගෙවීම ගොවි මහතා සහ ජයග්‍රාහී ගැනුම්කරු අතර සෘජුවම සිදුවේ. වේදිකාව කිසිදු අස්වනු මුදල් ගනුදෙනුවක් භාර නොගන්නා අතර, ඒ පිළිබඳ අතරමැදියෙකු ලෙස ක්‍රියා නොකරයි.
+                    {{ __('legal.settlement_notice') }} අස්වනු භාරදීම, ප්‍රවාහනය සහ අස්වැන්නේ නියමිත මිල ගෙවීම ගොවි මහතා සහ අනුමත ගැනුම්කරු අතර සෘජුවම සිදුවේ. වේදිකාව කිසිදු අස්වනු මුදල් ගනුදෙනුවක් භාර නොගන්නා අතර, ඒ පිළිබඳ අතරමැදියෙකු ලෙස ක්‍රියා නොකරයි.
                 </div>
 
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">2. ලකුණු ක්‍රමය (Points System)</h2>
                 <p>
-                    {{ __('legal.points_nature') }} ලකුණු යනු ගොවිපොළ වේදිකාව තුළ සේවා (ලංසු තැබීම, අමතර දැන්වීම් පළකිරීම, ප්‍රවර්ධනයන්) ලබාගැනීමට පමණක් අදාළ වන තාක්ෂණික සේවා ඒකක වේ.
+                    {{ __('legal.points_nature') }} ලකුණු යනු ගොවිපොළ වේදිකාව තුළ සේවා (මිල යෝජනා ඉදිරිපත් කිරීම, අමතර දැන්වීම් පළකිරීම, ප්‍රවර්ධනයන්) ලබාගැනීමට පමණක් අදාළ වන තාක්ෂණික සේවා ඒකක වේ.
                 </p>
 
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">3. ගොවීන්ගේ සහ ගැනුම්කරුවන්ගේ වගකීම්</h2>
                 <ul class="list-disc pl-5 space-y-1">
                     <li>ගොවි මහතුන් විසින් පළකරන අස්වැන්නේ ප්‍රමාණය, ගුණාත්මක තත්ත්වය (Grade A/B/C) සහ විස්තර නිවැරදි විය යුතුය.</li>
-                    <li>ලංසු තබන ගැනුම්කරුවන් තමන් තබන ලංසු ප්‍රමාණයට සැබෑ වටිනාකම ගෙවීමට බැඳී සිටින අතර ව්‍යාජ ලංසු (fake bidding) තැබීම සපුරා තහනම්ය.</li>
-                    <li>ව්‍යාජ තොරතුරු සපයන හෝ ලංසුව ජයග්‍රහණය කර අස්වැන්න මිලදී නොගන්නා ගැනුම්කරුවන් සම්බන්ධයෙන් ගොවීන්ට වාර්තා (Report Buyer) කළ හැකි අතර, එවැනි ගැනුම්කරුවන් ස්ථිරවම වේදිකාවෙන් අත්හිටුවනු ලැබේ (Ban).</li>
+                    <li>මිල යෝජනා ඉදිරිපත් කරන ගැනුම්කරුවන් තමන් ඉදිරිපත් කරන මිලට සැබෑ වටිනාකම ගෙවීමට බැඳී සිටින අතර ව්‍යාජ මිල යෝජනා (fake offers) ඉදිරිපත් කිරීම සපුරා තහනම්ය.</li>
+                    <li>ව්‍යාජ තොරතුරු සපයන හෝ මිල යෝජනාව අනුමත වූ පසු අස්වැන්න මිලදී නොගන්නා ගැනුම්කරුවන් සම්බන්ධයෙන් ගොවීන්ට වාර්තා (Report Buyer) කළ හැකි අතර, එවැනි ගැනුම්කරුවන් ස්ථිරවම වේදිකාවෙන් අත්හිටුවනු ලැබේ (Ban).</li>
                 </ul>
 
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">4. නීතිමය අධිකරණ බලය</h2>

@@ -27,46 +27,56 @@
             @if($isEn)
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">1. What are Govipola Points?</h2>
                 <p>
-                    Govipola Points are not currency, cryptocurrency, or bank deposits. They are prepaid software service units used solely for actions inside the Govipola platform.
+                    Govipola Points are prepaid digital service credits used solely for platform features (such as submitting price offers, inquiries, and listing promotions). They are not currency, e-money, cryptocurrency, or bank deposits.
                 </p>
 
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">2. Actions Using Points</h2>
                 <ul class="list-disc pl-5 space-y-1">
-                    <li><strong>Placing or Updating a Bid:</strong> 1 Point per action.</li>
+                    <li><strong>Submitting or Updating a Price Offer / Inquiry:</strong> 1 Point per action.</li>
                     <li><strong>Extra Harvest Listing Beyond Free Slots:</strong> 20 Points.</li>
                     <li><strong>Listing Boost (6h / 24h / 48h):</strong> Configured boost fee.</li>
                     <li><strong>Featured or Urgent Badges:</strong> Configured promotional fee.</li>
                 </ul>
 
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">3. Strict No-Refund Policy</h2>
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">3. Non-Transferable &amp; Non-Withdrawable Policy</h2>
                 <p>
-                    Purchased points cannot be redeemed for cash or transferred between accounts under any circumstances.
+                    Purchased points cannot be transferred to other users, redeemed, or withdrawn as cash under any circumstances. For technical payment errors or duplicate charges, please see our <a href="{{ route('legal.refund') }}" class="text-primary-700 dark:text-gold-400 font-bold underline">Refund Policy</a>.
                 </p>
 
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">4. Immutable Ledger & Daily Reconciliation</h2>
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">4. Direct Harvest Transactions (No Escrow or Harvest Payments)</h2>
+                <p>
+                    Govipola does not collect, hold, or process payments for agricultural harvests. All harvest purchases, deliveries, and financial settlements happen directly between the farmer and the buyer.
+                </p>
+
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">5. Immutable Ledger &amp; Daily Reconciliation</h2>
                 <p>
                     Every point credit or debit is recorded in an immutable append-only ledger verified by automated nightly reconciliation audits.
                 </p>
             @else
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">1. ලකුණු (Points) යනු මොනවාද?</h2>
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">1. ලකුණු (Points / Service Credits) යනු මොනවාද?</h2>
                 <p>
-                    ගොවිපොළ වේදිකාවේ "ලකුණු" යනු ඩිජිටල් මුදල්, ක්‍රිප්ටෝ මුදල් හෝ බැංකු තැන්පතුවක් නොවේ. ඒවා ගොවිපොළ වේදිකාව තුළ සපයනු ලබන මෘදුකාංග සේවාවන් ලබාගැනීම සඳහා පමණක් නිර්මාණය කර ඇති පූර්ව-ගෙවුම් සේවා ඒකක වේ (Prepaid Service Units).
+                    ගොවිපොළ වේදිකාවේ "ලකුණු" යනු වේදිකාවේ විශේෂාංග (මිල යෝජනා ඉදිරිපත් කිරීම, විමසීම් සිදු කිරීම සහ දැන්වීම් ප්‍රවර්ධනය) සඳහා පමණක් භාවිතා කරන <strong>පූර්ව-ගෙවුම් සේවා ඒකක (Prepaid Service Credits)</strong> වේ. ඒවා ඩිජිටල් මුදල්, ක්‍රිප්ටෝ මුදල් හෝ බැංකු තැන්පතුවක් නොවේ.
                 </p>
 
                 <h2 class="text-lg font-bold text-gray-900 dark:text-white">2. ලකුණු වැයවන අවස්ථා</h2>
                 <ul class="list-disc pl-5 space-y-1">
-                    <li><strong>ලංසුවක් තැබීම / යාවත්කාලීන කිරීම:</strong> ලකුණු 1 බැගින්.</li>
+                    <li><strong>මිල යෝජනාවක් ඉදිරිපත් කිරීම / යාවත්කාලීන කිරීම හෝ විමසීම්:</strong> ලකුණු 1 බැගින්.</li>
                     <li><strong>නොමිලේ හිමිවන සීමාව ඉක්මවා අමතර අස්වනු දැන්වීමක් පළකිරීම:</strong> ලකුණු 20 ක්.</li>
                     <li><strong>දැන්වීම් ප්‍රමුඛතා ප්‍රවර්ධනය (Listing Boost):</strong> පැය 6, පැය 24, හෝ පැය 48 කාලසීමාව සඳහා නියමිත ලකුණු ගණන.</li>
                     <li><strong>විශේෂාංග දැන්වීමක් (Featured) හෝ හදිසි අලෙවියක් (Urgent) ලෙස ඉස්මතු කිරීම.</strong></li>
                 </ul>
 
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">3. මුදල් ආපසු නොගෙවීමේ ප්‍රතිපත්තිය (Strict No Refunds)</h2>
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">3. මුදල් බවට පත් නොකිරීම සහ පැවරිය නොහැකි බව (Non-Transferable &amp; Non-Withdrawable)</h2>
                 <p>
-                    මිලදී ගත් ලකුණු කිසිදු හේතුවක් මත නැවත මුදල් බවට පරිවර්තනය කළ නොහැකි අතර, පරිශීලකයින් අතර පැවරිය නොහැක (Non-transferable). ගොවි මහතුන් වෙත ලකුණු මුදල් ලෙස ගෙවීමක් සිදුනොකෙරේ.
+                    මිලදී ගත් ලකුණු කිසිදු හේතුවක් මත වෙනත් පරිශීලකයින් වෙත පැවරීමට (Transfer) හෝ නැවත මුදල් ලෙස ආපසු ගැනීමට (Withdraw as cash) නොහැකිය. ගෙවීමේදී සිදුවන තාක්ෂණික දෝෂ හෝ දෙවරක් අයවීම් සඳහා අපගේ <a href="{{ route('legal.refund') }}" class="text-primary-700 dark:text-gold-400 font-bold underline">මුදල් ආපසු ගෙවීමේ ප්‍රතිපත්තිය</a> බලන්න.
                 </p>
 
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">4. නිරවද්‍යතාව සහ විගණන ප්‍රතිසන්ධානය (Nightly Reconciliation)</h2>
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">4. අස්වනු ගනුදෙනු සෘජුවම සිදුවේ (Direct Farmer-Buyer Transactions)</h2>
+                <p>
+                    ගොවිපොළ (Govipola) වේදිකාව කෘෂිකාර්මික අස්වනු සඳහා මුදල් රැස් කිරීම හෝ රඳවා තබා ගැනීම කිසිසේත් සිදු නොකරයි. සියලුම අස්වනු මිලදී ගැනීම් සහ මුදල් ගනුදෙනු සෘජුවම ගොවියා සහ ගැනුම්කරු අතර සිදු වේ.
+                </p>
+
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">5. නිරවද්‍යතාව සහ විගණන ප්‍රතිසන්ධානය (Nightly Reconciliation)</h2>
                 <p>
                     සෑම ලකුණු එකතු කිරීමක් හෝ අඩු කිරීමක්ම වෙනස් කළ නොහැකි ද්විත්ව සටහන් ලෙජරයක (Point Ledger) සටහන් වන අතර, පද්ධතිය මඟින් දිනපතා ස්වයංක්‍රීය විගණනයක් (Daily Reconciliation Audit) පවත්වා ගනු ලැබේ.
                 </p>

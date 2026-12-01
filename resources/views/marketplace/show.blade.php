@@ -351,9 +351,6 @@
                                 @guest
                                     <div
                                         class="space-y-2 p-3.5 rounded-2xl bg-gray-50 dark:bg-darkbg-900 border border-gray-200 dark:border-gray-700">
-                                        <p
-                                            class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                            {{ $isEn ? 'Guest Buyer Details' : 'ගැනුම්කරුගේ විස්තර' }}</p>
                                         <div class="flex items-center justify-between gap-2">
                                             <p
                                                 class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
@@ -366,10 +363,6 @@
                                         <input type="text" name="name" value="{{ old('name') }}"
                                             placeholder="{{ $isEn ? 'Full name' : 'සම්පූර්ණ නම' }}"
                                             class="input-field !text-sm" required>
-                                        <input type="text" name="phone" value="{{ old('phone') }}"
-                                            placeholder="Mobile 07XXXXXXXX" class="input-field !text-sm" required>
-                                        <input type="text" name="nic" value="{{ old('nic') }}"
-                                            placeholder="NIC Number" class="input-field !text-sm" required>
                                         <div>
                                             <input type="tel" name="phone" value="{{ old('phone') }}"
                                                 placeholder="{{ $isEn ? 'Mobile 07XXXXXXXX' : 'ජංගම දුරකථන අංකය (07XXXXXXXX)' }}"
@@ -727,9 +720,6 @@
                                     @guest
                                         <div
                                             class="space-y-2.5 p-3.5 rounded-2xl bg-gray-50 dark:bg-darkbg-900 border border-gray-200 dark:border-gray-700">
-                                            <p
-                                                class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                                {{ $isEn ? 'Guest Buyer Details' : 'ගැනුම්කරුගේ විස්තර' }}</p>
                                             <div class="flex items-center justify-between gap-2">
                                                 <p
                                                     class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
@@ -742,10 +732,6 @@
                                             <input type="text" name="name" value="{{ old('name') }}"
                                                 placeholder="{{ $isEn ? 'Full name' : 'සම්පූර්ණ නම' }}"
                                                 class="input-field !text-sm" required>
-                                            <input type="text" name="phone" value="{{ old('phone') }}"
-                                                placeholder="Mobile 07XXXXXXXX" class="input-field !text-sm" required>
-                                            <input type="text" name="nic" value="{{ old('nic') }}"
-                                                placeholder="NIC Number" class="input-field !text-sm" required>
                                             <div>
                                                 <input type="tel" name="phone" value="{{ old('phone') }}"
                                                     placeholder="{{ $isEn ? 'Mobile 07XXXXXXXX' : 'ජංගම දුරකථන අංකය (07XXXXXXXX)' }}"

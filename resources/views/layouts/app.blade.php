@@ -308,7 +308,6 @@
                     @else
                         <!-- Compact Install App Button for Guests -->
                         <button type="button" x-show="!isStandalone" @click="triggerInstallApp()"
-                            class="inline-flex items-center gap-1.5 rounded-full bg-primary-50 dark:bg-emerald-500/20 hover:bg-primary-100 dark:hover:bg-emerald-500/35 border border-primary-200 dark:border-emerald-300/40 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold text-primary-800 dark:text-emerald-100 shadow-sm transition min-h-[38px] whitespace-nowrap cursor-pointer"
                             class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-primary-50 dark:bg-emerald-500/20 hover:bg-primary-100 dark:hover:bg-emerald-500/35 border border-primary-200 dark:border-emerald-300/40 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold text-primary-800 dark:text-emerald-100 shadow-sm transition min-h-[38px] whitespace-nowrap cursor-pointer"
                             title="{{ __('common.nav.install_app') }}">
                             <svg class="w-4 h-4 text-primary-700 dark:text-gold-400 shrink-0" fill="none"
@@ -367,7 +366,6 @@
 
                     <!-- Theme Toggle -->
                     <button type="button" @click="toggleTheme()"
-                        class="p-2 rounded-full text-gray-600 dark:text-white/90 hover:text-primary-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition cursor-pointer relative"
                         class="hidden sm:inline-flex p-2 rounded-full text-gray-600 dark:text-white/90 hover:text-primary-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition cursor-pointer relative"
                         aria-label="Toggle Theme" title="Toggle Light / Dark Mode">
                         <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">

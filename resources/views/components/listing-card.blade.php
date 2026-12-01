@@ -43,7 +43,7 @@
     </a>
 
     {{-- Card Body --}}
-    <div class="flex flex-1 flex-col p-2.5 sm:p-3.5">
+    <div class="flex flex-1 flex-col p-3.5">
         <div class="flex items-start justify-between gap-2">
             <a href="{{ route('listings.show', $listing) }}" class="min-w-0 flex-1">
                 <h3 class="text-sm sm:text-base font-extrabold text-[#1F2937] dark:text-white group-hover:text-primary-700 dark:group-hover:text-gold-400 transition line-clamp-1">

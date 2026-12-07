@@ -394,8 +394,7 @@
                                     class="flex h-6 w-6 items-center justify-center rounded-full bg-primary-700 text-white font-black text-[11px]">
                                     {{ mb_strtoupper(mb_substr($navUser->name, 0, 1)) }}
                                 </span>
-                                <span
-                                    class="hidden 2xl:inline max-w-[85px] truncate">{{ strtok($navUser->name, ' ') }}</span>
+                                <span class="hidden 2xl:inline max-w-[85px] truncate">{{ strtok($navUser->name, ' ') }}</span>
                                 <svg class="w-3.5 h-3.5 text-gray-500 dark:text-white/70 transition-transform duration-200"
                                     :class="accountOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">

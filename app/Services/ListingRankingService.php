@@ -225,7 +225,7 @@ class ListingRankingService
      */
     protected function buildBaseOpenQuery(array $filters): Builder
     {
-        $query = Listing::query()->where('status', 'open');
+        $query = Listing::query()->activePublic();
 
         if (! empty($filters['q'])) {
             $q = '%' . trim((string) $filters['q']) . '%';

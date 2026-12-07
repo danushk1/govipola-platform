@@ -48,6 +48,8 @@ class SecurityHeadersMiddleware
             "font-src 'self' data:",
             "img-src 'self' data: blob:",
             "connect-src {$connectSrc}",
+            "worker-src 'self'",
+            "manifest-src 'self'",
             "frame-ancestors 'none'",
             "object-src 'none'",
             "base-uri 'self'",

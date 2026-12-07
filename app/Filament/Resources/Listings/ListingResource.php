@@ -6,12 +6,14 @@ use App\Filament\Resources\Listings\Pages\ManageListings;
 use App\Models\Listing;
 use App\Services\BiddingService;
 use App\Services\BumpService;
+use App\Services\ListingRankingService;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -68,6 +70,17 @@ class ListingResource extends Resource
                         'partial_allowed' => 'Partial Allowed',
                     ])
                     ->required(),
+                Select::make('status')
+                    ->options([
+                        'open' => 'Open (Active)',
+                        'completed' => 'Completed (Sold)',
+                        'closed' => 'Closed',
+                        'expired' => 'Expired / Ended',
+                        'removed' => 'Removed',
+                    ])
+                    ->required(),
+                DateTimePicker::make('ends_at')
+                    ->label('Ends At (Expiry)'),
             ]);
     }
 
@@ -109,12 +122,38 @@ class ListingResource extends Resource
                     }),
                 TextColumn::make('status')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'open' => 'success',
-                        'completed' => 'info',
-                        'expired' => 'gray',
-                        default => 'danger',
+                    ->formatStateUsing(function (string $state, Listing $record): string {
+                        if ($state === 'open' && $record->ends_at && $record->ends_at->isPast()) {
+                            return 'Ended (Expired)';
+                        }
+                        if ($state === 'open' && $record->vertical !== 'vehicles' && (float) $record->available_quantity_kg <= 0) {
+                            return 'Sold Out';
+                        }
+
+                        return match ($state) {
+                            'open' => 'Active',
+                            'completed' => 'Sold',
+                            'closed' => 'Closed',
+                            'expired' => 'Ended',
+                            default => ucfirst($state),
+                        };
+                    })
+                    ->color(function (string $state, Listing $record): string {
+                        if ($state === 'open' && (($record->ends_at && $record->ends_at->isPast()) || ($record->vertical !== 'vehicles' && (float) $record->available_quantity_kg <= 0))) {
+                            return 'gray';
+                        }
+
+                        return match ($state) {
+                            'open' => 'success',
+                            'completed' => 'info',
+                            'expired', 'closed' => 'gray',
+                            default => 'danger',
+                        };
                     }),
+                TextColumn::make('ends_at')
+                    ->dateTime('M d, Y H:i')
+                    ->label('Ends At')
+                    ->sortable(),
                 TextColumn::make('bids_count')
                     ->numeric()
                     ->label('Bids')
@@ -192,12 +231,15 @@ class ListingResource extends Resource
                     })
                     ->hidden(fn (Listing $record): bool => ! $record->isOpen()),
 
-                EditAction::make(),
-                DeleteAction::make(),
+                EditAction::make()
+                    ->after(fn () => ListingRankingService::bumpCacheVersion()),
+                DeleteAction::make()
+                    ->after(fn () => ListingRankingService::bumpCacheVersion()),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->after(fn () => ListingRankingService::bumpCacheVersion()),
                 ]),
             ]);
     }

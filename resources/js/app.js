@@ -412,6 +412,32 @@ window.govipolaApp = () => ({
                 if (err && err.name === 'AbortError') return;
             }
         }
+
+        // 4. Clear fallback guidance when native install prompt is unavailable (e.g. HTTP without SSL, iOS Safari, or already dismissed)
+        const isSi = document.documentElement.lang === 'si';
+        if (!window.isSecureContext) {
+            window.alert(
+                isSi
+                    ? 'App එක Install කිරීමට වෙබ් අඩවිය HTTPS (SSL) හරහා විවෘත කළ යුතුය.'
+                    : 'Installing the app requires a secure HTTPS (SSL) connection. Please open this site over https://.'
+            );
+            return;
+        }
+
+        if (this.isIos) {
+            window.alert(
+                isSi
+                    ? 'iPhone / iPad හි Install කිරීමට: Safari Share බොත්තම ඔබා "Add to Home Screen" තෝරන්න.'
+                    : 'To install on iPhone / iPad: tap the Share button in Safari, then choose "Add to Home Screen".'
+            );
+            return;
+        }
+
+        window.alert(
+            isSi
+                ? 'App එක Install කිරීමට: ඔබේ Browser Menu (⋮) විවෘත කර "Install App" හෝ "Add to Home Screen" තෝරන්න.'
+                : 'To install Govipola: open your browser menu (⋮) and select "Install App" or "Add to Home Screen".'
+        );
     }
 });
 

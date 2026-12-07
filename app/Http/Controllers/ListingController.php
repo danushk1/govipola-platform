@@ -100,7 +100,15 @@ class ListingController extends Controller
         $hasSlotOrPoints = ($extraSlots >= 1) || ((int) $farmer->points_balance >= $extraSlotCost);
 
         $districts = District::where('is_active', true)->orderBy('name_en')->get();
-        $crops = Crop::where('is_active', true)->orderBy('name_en')->get();
+        $crops = Crop::where('is_active', true)
+            ->orderByRaw("CASE WHEN slug = 'other-produce' THEN 1 ELSE 0 END")
+            ->orderBy('name_en')
+            ->get();
+        $vehicleCategories = \App\Models\Category::where('vertical', 'vehicles')
+            ->whereNotNull('parent_slug')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
         $marketPrices = MarketPrice::latest('created_at')->take(10)->get();
         $initialVertical = $request->string('vertical', 'produce')->toString() === 'vehicles' ? 'vehicles' : 'produce';
 
@@ -114,6 +122,7 @@ class ListingController extends Controller
             'canProceed' => ! $needsExtraSlot || $hasSlotOrPoints,
             'districts' => $districts,
             'crops' => $crops,
+            'vehicleCategories' => $vehicleCategories,
             'marketPrices' => $marketPrices,
             'initialVertical' => $initialVertical,
         ]);

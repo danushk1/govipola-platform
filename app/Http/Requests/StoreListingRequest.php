@@ -32,8 +32,21 @@ class StoreListingRequest extends FormRequest
         ];
 
         if ($isVehicle) {
+            $allowedVehicleSlugs = \App\Models\Category::where('vertical', 'vehicles')
+                ->whereNotNull('parent_slug')
+                ->where('is_active', true)
+                ->pluck('slug')
+                ->all();
+
+            if (empty($allowedVehicleSlugs)) {
+                $allowedVehicleSlugs = [
+                    'tractors', 'two-wheel-tractors', 'lorries', 'pickups', 'three-wheelers',
+                    'harvesters', 'trailers', 'vans', 'cars', 'motorbikes', 'suvs-jeeps', 'buses', 'other-vehicles',
+                ];
+            }
+
             return $common + [
-                'category_slug' => ['required', Rule::in(['tractors', 'lorries', 'pickups', 'three-wheelers'])],
+                'category_slug' => ['required', Rule::in($allowedVehicleSlugs)],
                 'title' => ['required', 'string', 'min:3', 'max:150'],
                 'asking_price_rs' => ['required', 'numeric', 'min:1000', 'max:99999999'],
                 'is_negotiable' => ['nullable', 'boolean'],

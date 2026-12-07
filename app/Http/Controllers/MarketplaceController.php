@@ -83,14 +83,14 @@ class MarketplaceController extends Controller
                     ->get()
                 : collect();
 
-            $latestProduce = Listing::where('status', 'open')
+            $latestProduce = Listing::activePublic()
                 ->where('vertical', 'produce')
                 ->with(['farmer:id,name,shop_slug,district,city,is_verified', 'images', 'crop'])
                 ->orderByDesc('rank_at')
                 ->take(8)
                 ->get();
 
-            $latestVehicles = Listing::where('status', 'open')
+            $latestVehicles = Listing::activePublic()
                 ->where('vertical', 'vehicles')
                 ->with(['farmer:id,name,shop_slug,district,city,is_verified', 'images'])
                 ->orderByDesc('rank_at')

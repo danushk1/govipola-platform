@@ -89,6 +89,43 @@ class Listing extends Model
         });
     }
 
+    /**
+     * Scope to listings that are truly active, not expired, and not sold out
+     * (used for homepage and public marketplace feeds).
+     */
+    public function scopeActivePublic(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    {
+        return $query
+            ->where('status', 'open')
+            ->where(function ($q) {
+                $q->whereNull('ends_at')
+                    ->orWhere('ends_at', '>', now());
+            })
+            ->where(function ($q) {
+                $q->where('vertical', 'vehicles')
+                    ->orWhere('available_quantity_kg', '>', 0);
+            });
+    }
+
+    /**
+     * Scope to listings that have ended/expired or been sold/closed
+     * (shown in a dedicated Admin tab for review, editing, or deletion).
+     */
+    public function scopeEndedOrSold(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    {
+        return $query->where(function ($q) {
+            $q->where('status', '!=', 'open')
+                ->orWhere(function ($expired) {
+                    $expired->whereNotNull('ends_at')
+                        ->where('ends_at', '<=', now());
+                })
+                ->orWhere(function ($soldOut) {
+                    $soldOut->where('vertical', '!=', 'vehicles')
+                        ->where('available_quantity_kg', '<=', 0);
+                });
+        });
+    }
+
     public function isUpcomingHarvest(): bool
     {
         return $this->harvest_date !== null && $this->harvest_date->isFuture();

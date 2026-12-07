@@ -481,7 +481,10 @@ class DatabaseSeeder extends Seeder
         // 14. Seed Multi-Category Brand Settings & Categories
         $this->call(BrandAndCategorySeeder::class);
 
-        // 15. Seed Sample Farm & Commercial Vehicles with real photography
+        // 15. Seed Full Sri Lanka Produce (Dambulla DEC) & Vehicle Catalog + Other options
+        $this->call(SriLankaCatalogSeeder::class);
+
+        // 16. Seed Sample Farm & Commercial Vehicles with real photography
         $this->call(VehicleSeeder::class);
     }
 }

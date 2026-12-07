@@ -304,8 +304,13 @@ class AuthController extends Controller
 
     public function switchLanguage(Request $request, string $locale): RedirectResponse
     {
-        if (in_array($locale, ['si', 'en', 'ta'], true)) {
+        if (in_array($locale, \App\Http\Middleware\SetLocale::SUPPORTED_LOCALES, true)) {
             session(['locale' => $locale]);
+            \Illuminate\Support\Facades\Cookie::queue(
+                \App\Http\Middleware\SetLocale::COOKIE_NAME,
+                $locale,
+                \App\Http\Middleware\SetLocale::COOKIE_MINUTES
+            );
             app()->setLocale($locale);
         }
 

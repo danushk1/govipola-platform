@@ -129,10 +129,19 @@
                         {{ $isEn ? 'Vehicle Category' : 'වාහන වර්ගය' }} <span class="text-red-500">*</span>
                     </label>
                     <select name="category_slug" class="input-field" :disabled="!isVehicle" :required="isVehicle">
-                        <option value="tractors" @selected(old('category_slug', 'tractors') === 'tractors')>{{ __('home.cat_tractors') }}</option>
-                        <option value="lorries" @selected(old('category_slug') === 'lorries')>{{ __('home.cat_lorries') }}</option>
-                        <option value="pickups" @selected(old('category_slug') === 'pickups')>{{ __('home.cat_pickups') }}</option>
-                        <option value="three-wheelers" @selected(old('category_slug') === 'three-wheelers')>{{ __('home.cat_three_wheelers') }}</option>
+                        @if(isset($vehicleCategories) && $vehicleCategories->isNotEmpty())
+                            @foreach($vehicleCategories as $vCat)
+                                <option value="{{ $vCat->slug }}" @selected(old('category_slug', 'tractors') === $vCat->slug)>
+                                    {{ $vCat->localizedName(app()->getLocale()) }}
+                                </option>
+                            @endforeach
+                        @else
+                            <option value="tractors" @selected(old('category_slug', 'tractors') === 'tractors')>{{ __('home.cat_tractors') }}</option>
+                            <option value="lorries" @selected(old('category_slug') === 'lorries')>{{ __('home.cat_lorries') }}</option>
+                            <option value="pickups" @selected(old('category_slug') === 'pickups')>{{ __('home.cat_pickups') }}</option>
+                            <option value="three-wheelers" @selected(old('category_slug') === 'three-wheelers')>{{ __('home.cat_three_wheelers') }}</option>
+                            <option value="other-vehicles" @selected(old('category_slug') === 'other-vehicles')>{{ $isEn ? 'Other Vehicles' : 'වෙනත් වාහන' }}</option>
+                        @endif
                     </select>
                     @error('category_slug') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>

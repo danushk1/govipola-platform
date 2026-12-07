@@ -18,14 +18,19 @@
     <meta name="csp-nonce" content="{{ $csp_nonce ?? '' }}">
     <title>@yield('title', $seoTitle)</title>
     <meta name="description" content="@yield('meta_description', $seoDescription)">
-    <meta property="og:type" content="website">
+    <link rel="canonical" href="@yield('canonical_url', url()->current())">
+    <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:site_name" content="{{ $brandWordmark }}">
     <meta property="og:title" content="@yield('title', $seoTitle)">
     <meta property="og:description" content="@yield('meta_description', $seoDescription)">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:url" content="@yield('canonical_url', url()->current())">
+    <meta property="og:image" content="@yield('og_image', $ogImage)">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', $seoTitle)">
+    <meta name="twitter:description" content="@yield('meta_description', $seoDescription)">
+    <meta name="twitter:image" content="@yield('og_image', $ogImage)">
     <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    @stack('head')
 
     <!-- PWA & Mobile Web App Meta (Android + iPhone / iOS Standalone) -->
     <link rel="manifest" href="/manifest.json">
@@ -389,7 +394,8 @@
                                     class="flex h-6 w-6 items-center justify-center rounded-full bg-primary-700 text-white font-black text-[11px]">
                                     {{ mb_strtoupper(mb_substr($navUser->name, 0, 1)) }}
                                 </span>
-                                <span class="hidden 2xl:inline max-w-[85px] truncate">{{ strtok($navUser->name, ' ') }}</span>
+                                <span
+                                    class="hidden 2xl:inline max-w-[85px] truncate">{{ strtok($navUser->name, ' ') }}</span>
                                 <svg class="w-3.5 h-3.5 text-gray-500 dark:text-white/70 transition-transform duration-200"
                                     :class="accountOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">

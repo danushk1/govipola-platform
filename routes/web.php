@@ -65,7 +65,6 @@ Route::get('/manifest.webmanifest', fn () => response(file_get_contents(public_p
     'Content-Type' => 'application/manifest+json; charset=utf-8',
     'Cache-Control' => 'public, max-age=3600',
 ]));
-Route::get('/manifest.json', fn () => response(file_get_contents(public_path('manifest.json')), 200, ['Content-Type' => 'application/manifest+json']));
 Route::get('/sw.js', fn () => response(file_get_contents(public_path('sw.js')), 200, ['Content-Type' => 'application/javascript']));
 Route::get('/offline.html', fn () => response(file_get_contents(public_path('offline.html')), 200, ['Content-Type' => 'text/html']));
 

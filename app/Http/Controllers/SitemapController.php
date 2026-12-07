@@ -16,7 +16,7 @@ class SitemapController extends Controller
     {
         $crops = Crop::where('is_active', true)->whereNotNull('slug')->get();
         $shops = User::where('role', User::ROLE_FARMER)->whereNotNull('shop_slug')->get();
-        $listings = Listing::where('status', 'open')->latest()->take(500)->get();
+        $listings = Listing::activePublic()->latest()->take(500)->get();
 
         $content = view('seo.sitemap', compact('crops', 'shops', 'listings'))->render();
 

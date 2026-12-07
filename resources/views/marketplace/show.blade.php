@@ -11,9 +11,58 @@
     $askingPrice = (float) ($listing->asking_price_rs ?? ($listing->base_price_per_kg ?? 0));
     $seller = $listing->farmer;
     $isVerifiedSeller = (bool) ($seller?->getAttributes()['is_verified'] ?? false);
+
+    $locationLabel = trim(($listing->city ? $listing->city . ', ' : '') . ($listing->district ?? 'Sri Lanka'));
+    $defaultSeoSummary = $isVehicle
+        ? ($isEn
+            ? "{$displayTitle} available in {$locationLabel} on Govipola. View specifications and submit your direct price offer."
+            : "{$locationLabel} හි {$displayTitle} — විස්තර බලා ඔබේ මිල යෝජනාව යොමු කරන්න.")
+        : ($isEn
+            ? "Fresh {$displayTitle} (" . number_format((float) $listing->available_quantity_kg, 0) . " kg) from {$locationLabel}. Submit bulk price offers directly on Govipola."
+            : "{$locationLabel} වෙතින් {$displayTitle} (" . number_format((float) $listing->available_quantity_kg, 0) . " kg) — සෘජුවම මිල යෝජනා යොමු කරන්න.");
+    $seoSummary = \Illuminate\Support\Str::limit(trim(strip_tags((string) ($listing->description ?: $defaultSeoSummary))), 160);
+
+    $isPublicAvailable = $listing->status === 'open'
+        && ($listing->ends_at === null || $listing->ends_at->isFuture())
+        && ($isVehicle || (float) $listing->available_quantity_kg > 0);
+
+    $productOffer = [
+        '@type' => 'Offer',
+        'url' => route('listings.show', $listing),
+        'priceCurrency' => 'LKR',
+        'availability' => $isPublicAvailable ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        'areaServed' => [
+            '@type' => 'Place',
+            'name' => $locationLabel . ', Sri Lanka',
+        ],
+    ];
+    if ($askingPrice > 0) {
+        $productOffer['price'] = number_format($askingPrice, 2, '.', '');
+    }
+    if ($listing->ends_at && $listing->ends_at->isFuture()) {
+        $productOffer['priceValidUntil'] = $listing->ends_at->toDateString();
+    }
+
+    $productSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Product',
+        'name' => $displayTitle,
+        'description' => $seoSummary,
+        'image' => $gallery,
+        'category' => $isVehicle ? 'Farm Vehicles & Machinery' : ($listing->crop?->name_en ?? $listing->crop_name ?? 'Agricultural Produce'),
+        'offers' => $productOffer,
+    ];
 @endphp
 
 @section('title', $displayTitle . ' (' . $listing->city . ') | Govipola')
+@section('meta_description', $seoSummary)
+@section('canonical_url', route('listings.show', $listing))
+@section('og_type', 'product')
+@section('og_image', $gallery[0] ?? asset('images/hero-farmer.jpg'))
+
+@push('head')
+    <script type="application/ld+json">{!! json_encode($productSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+@endpush
 
 @section('content')
     <div class="mx-auto max-w-6xl px-4 py-6 sm:py-10">

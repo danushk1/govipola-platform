@@ -124,8 +124,8 @@
             }
         @endphp
 
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between gap-2 sm:gap-3 h-14 sm:h-16">
+        <div class="max-w-screen-2xl mx-auto px-3 sm:px-4 xl:px-6">
+            <div class="flex items-center justify-between gap-2 2xl:gap-3 h-14 sm:h-16">
                 <!-- Left: Brand Logo & Wordmark from BrandManager -->
                 <div class="flex items-center shrink-0">
                     <a href="{{ route('marketplace.index') }}" class="flex items-center gap-2.5 min-h-[44px] group">
@@ -146,33 +146,33 @@
                             <span
                                 class="font-extrabold text-base sm:text-lg tracking-tight text-primary-800 dark:text-white">{{ $brandWordmark }}</span>
                             <span
-                                class="hidden sm:block text-[10px] text-[#6B7280] dark:text-emerald-300/90 font-semibold truncate max-w-[165px]">{{ $brandManager->get('slogan', $brandLocale) }}</span>
+                                class="{{ $navUser ? 'hidden 2xl:block' : 'hidden sm:block' }} text-[10px] text-[#6B7280] dark:text-emerald-300/90 font-semibold truncate max-w-[165px]">{{ $brandManager->get('slogan', $brandLocale) }}</span>
                         </div>
                     </a>
                 </div>
 
                 <!-- Center: Clean Single-Line Primary Links -->
                 <nav
-                    class="hidden lg:flex items-center gap-1 text-sm font-semibold text-[#1F2937] dark:text-gray-200 whitespace-nowrap">
+                    class="hidden xl:flex items-center gap-0.5 2xl:gap-1 text-[13px] 2xl:text-sm font-semibold text-[#1F2937] dark:text-gray-200 whitespace-nowrap min-w-0">
                     <a href="{{ route('marketplace.index') }}"
-                        class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('marketplace.*') && !request()->filled('vertical') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
+                        class="inline-flex items-center min-h-[40px] px-2 2xl:px-3 py-1.5 2xl:py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('marketplace.*') && !request()->filled('vertical') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
                         {{ __('common.nav.marketplace') }}
                     </a>
 
                     <a href="{{ route('wanted.index') }}"
-                        class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('wanted.*') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
+                        class="inline-flex items-center min-h-[40px] px-2 2xl:px-3 py-1.5 2xl:py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('wanted.*') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
                         {{ __('common.nav.wanted_board') }}
                     </a>
 
                     <a href="{{ route('marketplace.index') }}#how-it-works"
-                        class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white">
+                        class="{{ $navUser ? 'hidden 2xl:inline-flex' : 'inline-flex' }} items-center min-h-[40px] px-2 2xl:px-3 py-1.5 2xl:py-2 rounded-full transition-all whitespace-nowrap hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white">
                         {{ __('home.how_it_works', ['brand' => $brandWordmark]) }}
                     </a>
 
                     <!-- Categories Dropdown Menu -->
                     <div class="relative" x-data="{ catMenuOpen: false }">
                         <button type="button" @click.stop="catMenuOpen = !catMenuOpen"
-                            class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
+                            class="inline-flex items-center gap-1 min-h-[40px] px-2 2xl:px-3 py-1.5 2xl:py-2 rounded-full transition-all whitespace-nowrap hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
                             :aria-expanded="catMenuOpen.toString()" aria-haspopup="true">
                             <span>{{ __('home.categories') }}</span>
                             <svg class="w-3.5 h-3.5 transition-transform duration-200"
@@ -231,20 +231,20 @@
                     </div>
 
                     <a href="{{ route('legal.points-packages') }}"
-                        class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('legal.points-packages') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
+                        class="inline-flex items-center min-h-[40px] px-2 2xl:px-3 py-1.5 2xl:py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('legal.points-packages') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
                         {{ app()->getLocale() === 'en' ? 'Points Packages' : 'ලකුණු පැකේජ' }}
                     </a>
 
                     @if (\Illuminate\Support\Facades\Route::has('ads.auth'))
                         <a href="{{ route('ads.auth') }}"
-                            class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white">
+                            class="inline-flex items-center min-h-[40px] px-2 2xl:px-3 py-1.5 2xl:py-2 rounded-full transition-all whitespace-nowrap hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white">
                             {{ app()->getLocale() === 'en' ? 'Advertise' : (app()->getLocale() === 'ta' ? 'விளம்பரம்' : 'දැන්වීම්') }}
                         </a>
                     @endif
 
                     @auth
                         <a href="{{ route('bids.my') }}"
-                            class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('bids.my') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
+                            class="inline-flex items-center gap-1.5 min-h-[40px] px-2 2xl:px-3 py-1.5 2xl:py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('bids.my') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
                             <span>{{ __('common.nav.my_bids') }}</span>
                             @if ($navBidsBadgeCount > 0)
                                 <span
@@ -256,7 +256,7 @@
 
                         @if ($navUser->isFarmer())
                             <a href="{{ route('farmer.dashboard') }}"
-                                class="inline-flex items-center min-h-[44px] px-3 py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('farmer.*') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
+                                class="inline-flex items-center min-h-[40px] px-2 2xl:px-3 py-1.5 2xl:py-2 rounded-full transition-all whitespace-nowrap {{ request()->routeIs('farmer.*') ? 'bg-primary-50 text-primary-800 border border-primary-200/80 font-bold dark:bg-white/10 dark:text-gold-400 dark:border-white/10' : 'hover:bg-primary-50/70 hover:text-primary-800 dark:hover:bg-white/10 dark:hover:text-white' }}">
                                 {{ __('common.nav.farmer_dashboard') }}
                             </a>
                         @endif
@@ -264,11 +264,11 @@
                 </nav>
 
                 <!-- Right: Farmer CTA, Points, Bell, Lang, Theme, Clean Account Dropdown -->
-                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap">
+                <div class="flex items-center gap-1 sm:gap-1.5 2xl:gap-2 shrink-0 whitespace-nowrap">
                     @auth
                         @if ($navUser->isFarmer())
                             <a href="{{ route('listings.create') }}"
-                                class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-primary-700 hover:bg-primary-800 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition whitespace-nowrap min-h-[38px]">
+                                class="hidden sm:inline-flex items-center gap-1 rounded-full bg-primary-700 hover:bg-primary-800 px-2.5 2xl:px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition whitespace-nowrap min-h-[36px]">
                                 <span>+</span>
                                 <span>{{ __('common.nav.create_listing') }}</span>
                             </a>
@@ -276,7 +276,7 @@
 
                         <!-- Points Pill -->
                         <a href="{{ route('points.index') }}"
-                            class="inline-flex items-center gap-1.5 rounded-full bg-gold-50 dark:bg-primary-800/90 hover:bg-gold-100 dark:hover:bg-primary-800 border border-gold-500/40 px-2.5 sm:px-3 py-1.5 text-xs font-extrabold text-gold-700 dark:text-gold-400 shadow-sm transition whitespace-nowrap min-h-[38px]"
+                            class="inline-flex items-center gap-1.5 rounded-full bg-gold-50 dark:bg-primary-800/90 hover:bg-gold-100 dark:hover:bg-primary-800 border border-gold-500/40 px-2.5 py-1.5 text-xs font-extrabold text-gold-700 dark:text-gold-400 shadow-sm transition whitespace-nowrap min-h-[36px]"
                             title="{{ __('points.label') }}">
                             <svg class="w-4 h-4 text-gold-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd"
@@ -285,7 +285,7 @@
                             </svg>
                             <span>{{ $navUser->points_balance }}</span>
                             <span
-                                class="hidden sm:inline text-[11px] text-gray-600 dark:text-white/80 font-semibold">{{ __('points.label') }}</span>
+                                class="hidden 2xl:inline text-[11px] text-gray-600 dark:text-white/80 font-semibold">{{ __('points.label') }}</span>
                         </a>
 
                         <!-- Notifications Bell -->
@@ -381,14 +381,15 @@
 
                     <!-- Auth: Clean Account Dropdown -->
                     @auth
-                        <div class="relative hidden lg:block" x-data="{ accountOpen: false }">
+                        <div class="relative hidden xl:block" x-data="{ accountOpen: false }">
                             <button type="button" @click.stop="accountOpen = !accountOpen"
-                                class="inline-flex items-center gap-2 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-gray-200/80 dark:hover:bg-white/20 border border-gray-200 dark:border-white/15 pl-1.5 pr-2.5 py-1 text-xs font-semibold text-[#1F2937] dark:text-white transition cursor-pointer min-h-[38px]">
+                                class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-gray-200/80 dark:hover:bg-white/20 border border-gray-200 dark:border-white/15 pl-1.5 pr-2 py-1 text-xs font-semibold text-[#1F2937] dark:text-white transition cursor-pointer min-h-[36px]"
+                                title="{{ $navUser->name }}">
                                 <span
                                     class="flex h-6 w-6 items-center justify-center rounded-full bg-primary-700 text-white font-black text-[11px]">
                                     {{ mb_strtoupper(mb_substr($navUser->name, 0, 1)) }}
                                 </span>
-                                <span class="max-w-[90px] truncate">{{ strtok($navUser->name, ' ') }}</span>
+                                <span class="hidden 2xl:inline max-w-[85px] truncate">{{ strtok($navUser->name, ' ') }}</span>
                                 <svg class="w-3.5 h-3.5 text-gray-500 dark:text-white/70 transition-transform duration-200"
                                     :class="accountOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
@@ -469,7 +470,7 @@
                             </div>
                         </div>
                     @else
-                        <div class="hidden lg:flex items-center gap-2">
+                        <div class="hidden xl:flex items-center gap-2">
                             <a href="{{ route('login') }}"
                                 class="px-3.5 py-1.5 rounded-full text-xs font-bold text-[#1F2937] dark:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition whitespace-nowrap">
                                 {{ __('common.nav.login') }}
@@ -483,7 +484,7 @@
 
                     <!-- Mobile / Tablet Menu Trigger -->
                     <button type="button" @click="mobileMenu = !mobileMenu"
-                        class="lg:hidden p-2 rounded-full text-[#1F2937] dark:text-white hover:bg-gray-100 dark:hover:bg-white/10 focus:outline-none cursor-pointer"
+                        class="xl:hidden p-2 rounded-full text-[#1F2937] dark:text-white hover:bg-gray-100 dark:hover:bg-white/10 focus:outline-none cursor-pointer"
                         aria-label="Toggle Navigation">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path x-show="!mobileMenu" stroke-linecap="round" stroke-linejoin="round"
@@ -498,7 +499,7 @@
 
         <!-- Mobile / Tablet Slide-In Drawer -->
         <div x-show="mobileMenu" x-cloak
-            class="lg:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkbg-950 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+            class="xl:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkbg-950 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
             <a href="{{ route('marketplace.index') }}"
                 class="block px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-[#1F2937] dark:text-white hover:bg-primary-50 dark:hover:bg-white/10">
                 {{ __('common.nav.marketplace') }}

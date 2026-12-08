@@ -119,10 +119,16 @@
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">Recipient Phone</label>
                     <input type="text" wire:model="testPhone" placeholder="07XXXXXXXX or +947XXXXXXXX" class="mt-1 block w-full rounded-xl border border-gray-300 dark:border-gray-700 dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-emerald-500 focus:ring-emerald-500" required>
+                    @error('testPhone')
+                        <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                    @enderror
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">Message Content</label>
                     <input type="text" wire:model="testText" class="mt-1 block w-full rounded-xl border border-gray-300 dark:border-gray-700 dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-emerald-500 focus:ring-emerald-500" required>
+                    @error('testText')
+                        <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                    @enderror
                 </div>
                 <div class="flex items-end">
                     <x-filament::button type="submit" color="primary" icon="heroicon-m-paper-airplane" class="w-full">

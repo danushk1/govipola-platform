@@ -67,7 +67,9 @@
                      this.otpMessage = data.message;
                      this.startCooldown();
                  } else {
-                     this.otpError = data.message || (this.isEn ? 'Failed to send OTP.' : 'OTP යැවීමට නොහැකි විය.');
+                     this.otpError = (data.errors && data.errors.phone && data.errors.phone[0])
+                         || data.message
+                         || (this.isEn ? 'Failed to send OTP.' : 'OTP යැවීමට නොහැකි විය.');
                  }
              })
              .catch(err => {

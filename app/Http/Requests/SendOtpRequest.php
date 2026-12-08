@@ -11,6 +11,15 @@ class SendOtpRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('phone')) {
+            $this->merge([
+                'phone' => preg_replace('/[\s\-().]+/', '', trim((string) $this->input('phone'))),
+            ]);
+        }
+    }
+
     public function rules(): array
     {
         return [

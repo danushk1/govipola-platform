@@ -280,6 +280,12 @@ class HomePageRedesignTest extends TestCase
         $res->assertStatus(200);
         $res->assertDontSee('QA Role:');
         $res->assertDontSee('/qa/switch/super_admin');
+
+        $adminLogin = $this->get('/admin/login');
+        $adminLogin->assertStatus(200);
+        $adminLogin->assertDontSee('Demo Admin Logins');
+        $adminLogin->assertDontSee('AdminSecure@2026!');
+        $adminLogin->assertDontSee('/qa/switch/super_admin');
     }
 
     public function test_vehicle_ad_creation_and_live_bids_semi_blind_percentage_flow(): void

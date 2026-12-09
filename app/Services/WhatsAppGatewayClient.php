@@ -12,7 +12,6 @@ class WhatsAppGatewayClient
 {
     protected string $baseUrl;
     protected string $secret;
-    protected ?string $lastError = null;
 
     public function __construct()
     {
@@ -143,20 +142,10 @@ class WhatsAppGatewayClient
     }
 
     /**
-     * Get the last human-readable error returned by wa-gateway.
-     */
-    public function getLastError(): ?string
-    {
-        return $this->lastError;
-    }
-
-    /**
      * Send a transactional WhatsApp message via the gateway.
      */
     public function sendMessage(string $phone, string $message): bool
     {
-        $this->lastError = null;
-
         try {
             $response = $this->sendSignedRequest('POST', '/send', [
                 'phone' => $phone,
@@ -167,9 +156,6 @@ class WhatsAppGatewayClient
                 return true;
             }
 
-            $this->lastError = $response->json('error')
-                ?: ('WhatsApp gateway returned HTTP ' . $response->status());
-
             Log::warning('wa-gateway /send returned non-success', [
                 'phone' => $phone,
                 'status' => $response->status(),
@@ -178,8 +164,6 @@ class WhatsAppGatewayClient
 
             return false;
         } catch (\Throwable $e) {
-            $this->lastError = 'WhatsApp gateway service unreachable (' . $this->baseUrl . ').';
-
             Log::warning('wa-gateway sendMessage unreachable: ' . $e->getMessage(), [
                 'phone' => $phone,
             ]);

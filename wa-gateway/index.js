@@ -225,31 +225,17 @@ app.post('/send', verifyHmac, async (req, res) => {
 
     try {
         let cleanDigits = String(phone).replace(/\D/g, '');
-        if (cleanDigits.startsWith('0')) {
-            if (cleanDigits.length !== 10) {
-                return res.status(422).json({
-                    error: `Invalid Sri Lankan mobile number (${cleanDigits.length} digits). Enter full 10 digits (e.g. 0771234567).`,
-                });
-            }
+        if (cleanDigits.startsWith('0') && cleanDigits.length === 10) {
             cleanDigits = '94' + cleanDigits.slice(1);
-        } else if (cleanDigits.startsWith('7') && cleanDigits.length === 9) {
-            cleanDigits = '94' + cleanDigits;
-        } else if (cleanDigits.length < 10) {
-            return res.status(422).json({
-                error: 'Invalid phone number. Enter a valid 10-digit Sri Lankan number (e.g. 0771234567) or +94771234567.',
-            });
         }
         const jid = `${cleanDigits}@s.whatsapp.net`;
 
         const [result] = await sock.onWhatsApp(jid);
         if (!result || !result.exists) {
-            console.warn(`[wa-gateway] Number not registered on WhatsApp: ${jid}`);
             return res.status(422).json({ error: 'Recipient phone number is not registered on WhatsApp.' });
         }
 
-        const targetJid = result.jid || jid;
-        await sock.sendMessage(targetJid, { text: message });
-        console.log(`[wa-gateway] Message delivered to ${targetJid}`);
+        await sock.sendMessage(result.jid || jid, { text: message });
         res.json({ success: true });
     } catch (err) {
         console.error('Error sending WhatsApp message:', err);

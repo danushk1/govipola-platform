@@ -18,19 +18,14 @@
     <meta name="csp-nonce" content="{{ $csp_nonce ?? '' }}">
     <title>@yield('title', $seoTitle)</title>
     <meta name="description" content="@yield('meta_description', $seoDescription)">
-    <link rel="canonical" href="@yield('canonical_url', url()->current())">
-    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ $brandWordmark }}">
     <meta property="og:title" content="@yield('title', $seoTitle)">
     <meta property="og:description" content="@yield('meta_description', $seoDescription)">
-    <meta property="og:url" content="@yield('canonical_url', url()->current())">
-    <meta property="og:image" content="@yield('og_image', $ogImage)">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ $ogImage }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', $seoTitle)">
-    <meta name="twitter:description" content="@yield('meta_description', $seoDescription)">
-    <meta name="twitter:image" content="@yield('og_image', $ogImage)">
     <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
-    @stack('head')
 
     <!-- PWA & Mobile Web App Meta (Android + iPhone / iOS Standalone) -->
     <link rel="manifest" href="/manifest.json">

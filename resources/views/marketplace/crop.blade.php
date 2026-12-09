@@ -9,7 +9,6 @@
 
 @section('title', ($crop->seo_title ?: $cropTitle . ($isEn ? ' Wholesale Harvests' : ' තොග මිල සහ අස්වනු')) . ' — Govipola')
 @section('meta_description', $crop->seo_description ?: ($isEn ? "Buy fresh bulk {$crop->name_en} harvests directly from Sri Lankan farmers via direct price offers on Govipola." : "ශ්‍රී ලංකාවේ නැවුම් {$crop->name_si} ({$crop->name_en}) තොග අස්වනු ගොවිපොළෙන්ම මිලදී ගන්න."))
-@section('canonical_url', route('crop.show', $crop->slug))
 
 @section('content')
 <x-produce-price-strip :prices="$marketPrices ?? collect()" />

@@ -15,31 +15,6 @@
         <changefreq>daily</changefreq>
         <priority>0.8</priority>
     </url>
-    <url>
-        <loc>{{ route('legal.points-packages') }}</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>{{ route('legal.about') }}</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>{{ route('legal.help') }}</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>{{ route('legal.terms') }}</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.4</priority>
-    </url>
-    <url>
-        <loc>{{ route('legal.privacy') }}</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.4</priority>
-    </url>
 
     <!-- Crop SEO Pages -->
     @foreach($crops as $crop)

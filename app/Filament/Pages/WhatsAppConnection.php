@@ -150,11 +150,9 @@ class WhatsAppConnection extends Page
                 ->success()
                 ->send();
         } else {
-            $reason = $client->getLastError() ?: 'Could not deliver WhatsApp message. Link a real WhatsApp account via QR or activate Sandbox Mode.';
-
             Notification::make()
                 ->title('Send Failed')
-                ->body($reason)
+                ->body("Could not deliver WhatsApp message. Link a real WhatsApp account via QR or activate Sandbox Mode.")
                 ->danger()
                 ->send();
         }

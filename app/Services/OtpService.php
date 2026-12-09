@@ -61,7 +61,7 @@ class OtpService
         $hashedCode = hash('sha256', $code);
 
         // 5. Store hashed OTP
-        OtpCode::create([
+        $otpRecord = OtpCode::create([
             'phone' => $normalizedPhone,
             'hashed_code' => $hashedCode,
             'purpose' => $purpose,
@@ -81,6 +81,26 @@ class OtpService
 
         // 6. Delivery via WhatsApp Gateway and/or SMS Gateway
         $channel = $this->deliverOtp($normalizedPhone, $code);
+
+        // In live environments when WhatsApp delivery fails and no real SMS gateway is configured, fail loudly instead of silently returning success
+        $smsDriver = (string) config('services.sms.driver', 'log');
+        $waDriver = (string) config('services.whatsapp.driver', 'wa_gateway');
+        if (
+            ! app()->environment('testing')
+            && $channel === 'log'
+            && $waDriver !== 'log'
+            && ($smsDriver === 'log' || empty(config('services.sms.url')))
+        ) {
+            $otpRecord->delete();
+            $gatewayError = app(WhatsAppGatewayClient::class)->getLastError();
+            $msg = app()->getLocale() === 'si'
+                ? 'WhatsApp මගින් OTP කේතය යැවීමට නොහැකි විය. මෙම අංකය WhatsApp හි ලියාපදිංචි වී ඇත්දැයි පරීක්ෂා කරන්න.'
+                : 'Could not deliver OTP via WhatsApp. Please verify this number is active on WhatsApp.';
+            if ($gatewayError) {
+                Log::warning("OTP delivery failed loudly [{$normalizedPhone}]: {$gatewayError}");
+            }
+            throw new RuntimeException($gatewayError ? "{$msg} ({$gatewayError})" : $msg);
+        }
 
         // Strictly never expose plain OTP in local/production web environments (only PHPUnit unit tests)
         $debugCode = app()->environment('testing') ? $code : null;

@@ -18,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        $this->app->scoped(\App\Services\WhatsAppGatewayClient::class);
     }
 
     public function boot(): void
@@ -72,12 +72,14 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perHour(3)->by($request->ip());
         });
 
-        // 3. OTP send: 3 per 10 minutes per phone and per IP
+        // 3. OTP send: 3 per 10 minutes per normalized phone, 25 per 10 minutes per IP (handles shared NAT/Wi-Fi)
         RateLimiter::for('otp-send', function (Request $request) {
-            $phone = $request->input('phone', '');
+            $rawPhone = (string) $request->input('phone', '');
+            $normalizedPhone = $rawPhone !== '' ? \App\Models\User::normalizePhone($rawPhone) : '';
+
             return [
-                Limit::perMinutes(10, 3)->by('phone:' . $phone),
-                Limit::perMinutes(10, 3)->by('ip:' . $request->ip()),
+                Limit::perMinutes(10, 3)->by('phone:' . $normalizedPhone),
+                Limit::perMinutes(10, 25)->by('ip:' . $request->ip()),
             ];
         });
 

@@ -58,7 +58,7 @@ class CustomLogin extends BaseLogin
 
     public function getSubheading(): string | Htmlable | null
     {
-        if (app()->environment('local') || config('app.debug')) {
+        if (config('app.env') === 'local' && (bool) config('app.qa_switcher_enabled', false)) {
             return new HtmlString('
                 <div class="mt-4 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-xs text-emerald-900 text-left shadow-sm dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-200">
                     <p class="font-bold text-sm text-emerald-800 dark:text-emerald-300 mb-2">🔑 සංවර්ධන පරිපාලක පිවිසුම් (Demo Admin Logins):</p>
